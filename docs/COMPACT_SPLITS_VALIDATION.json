@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-18",
+  "notebooks_verified": [
+    "00_Verify_Data_and_Patient_Splits.ipynb",
+    "01_Original_Models_Patient_Disjoint.ipynb",
+    "02_Lambda_Sensitivity.ipynb",
+    "03_Matched_Decoder_Control.ipynb",
+    "04_Contemporary_Baselines.ipynb",
+    "05_Calibration_and_Paired_Statistics.ipynb",
+    "06_Localization_Diagnostics.ipynb",
+    "07_Resource_Profiling.ipynb",
+    "08_ResNet_Guidance_Adaptation.ipynb"
+  ],
+  "index_entries": 15320,
+  "inclusive_ranges": 1621,
+  "original_runtime_json_sha256": "6245dc580909914491c298cd65b5728f1365ab5cdf789b39b3d775cbf19acf38",
+  "all_indices_and_orders_equal": true,
+  "restored_runtime_bytes_identical": true,
+  "training_modules_unchanged": true,
+  "notebook_bytes_before": 3859659,
+  "notebook_bytes_after": 2100033,
+  "notebook_reduction_percent": 45.5901933305507,
+  "canonical_json_bytes_before": 211457,
+  "canonical_json_bytes_after": 72711
+}

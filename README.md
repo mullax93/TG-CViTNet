@@ -8,7 +8,7 @@ Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Networ
 
 ## Notebook guide
 
-Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable `%%writefile` cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
+Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
 
 - [00 — Verify Data and Patient Splits](notebooks/00_Verify_Data_and_Patient_Splits.ipynb): Verify the prepared MRI cache, class mapping and all patient-disjoint partitions. No training.
 - [01 — Original Models Patient Disjoint](notebooks/01_Original_Models_Patient_Disjoint.ipynb): Train the original VGG16, standalone small ViT, direct CNN–ViT fusion and TG-CViTNet. The small original ViT is distinct from contemporary ViT-B/16.
@@ -41,3 +41,7 @@ All test folds are patient-disjoint within the recorded five-fold protocol. Pati
 ## Saved outputs
 
 Histories, best validation checkpoints, per-slice probabilities, patient averages, environment details and summaries are saved to the configured Drive directory. Accuracy, macro precision/sensitivity/specificity/F1/AUC, Brier/ECE, paired tests, localization and resource measurements are implemented in the corresponding notebooks. Boundary distances use the resized pixel grid, not millimetres; empty maps receive the documented diagonal penalty. Registered GFLOPs can omit unregistered/fused operations and are distinct from synchronized measured latency. Third-party license notices are retained in `NOTICE.md` and `src/vendor/LICENSE`.
+
+## Compact split storage
+
+The notebooks store consecutive frozen indices as inclusive ranges, so the long per-image index listings no longer fill their cells. Each notebook expands those ranges and verifies that the restored runtime JSON is byte-for-byte identical to the original (SHA256 checked). The canonical JSON under `src/` uses compact whitespace. Every train/validation/test index and its order is unchanged; splits are never regenerated from a seed during this operation. Training modules and hyperparameters are unchanged.
