@@ -6,6 +6,21 @@
 
 Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network for Patient-Disjoint Brain Tumor MRI Classification*.
 
+## Where the experiments were run
+
+The model-training and GPU-inference experiments were run in **Google Colab**. Data and checkpoints were kept on Google Drive; the prepared data cache was copied to the Colab runtime's `/content` storage for execution, and results were saved back to Drive.
+
+| Work | Recorded execution environment |
+|---|---|
+| Matched decoder-control and ResNet-guidance revision training | NVIDIA **A100-SXM4-40GB** in Google Colab |
+| Reported parameter/GFLOPs/latency benchmark comparisons | NVIDIA **A100-SXM4-40GB**, float32, 20 warm-up calls and 100 timed repetitions |
+| Frozen-checkpoint localization/inference follow-up | NVIDIA **L4** in Google Colab; reported separately from the original archived predictions |
+| Repository preparation, CPU checks and reporting/postprocessing | A local **Windows workstation**; these checks are not full GPU-training results |
+
+The recorded A100 runs used **Python 3.12.3, TensorFlow 2.20.0 and Keras 3.13.2** with float32 computation and deterministic TensorFlow operations requested. The reproduction notebooks target Python 3.12 and pin NumPy 2.0.2, scikit-learn 1.6.1 and SciPy 1.16.3 in addition to TensorFlow/Keras. These pins describe the supplied reproduction environment; separate historical postprocessing records can use different analysis-library versions.
+
+Colab GPU availability varies. Keep every model in a resource-comparison run on the same GPU/runtime; A100 timings and L4 timings should not be combined into one hardware ranking. A fixed seed and frozen patient splits do not guarantee bitwise-identical outputs across GPU types or software versions.
+
 ## Notebook guide
 
 Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
@@ -45,3 +60,4 @@ Histories, best validation checkpoints, per-slice probabilities, patient average
 ## Compact split storage
 
 The notebooks store consecutive frozen indices as inclusive ranges, so the long per-image index listings no longer fill their cells. Each notebook expands those ranges and verifies that the restored runtime JSON is byte-for-byte identical to the original (SHA256 checked). The canonical JSON under `src/` uses compact whitespace. Every train/validation/test index and its order is unchanged; splits are never regenerated from a seed during this operation. Training modules and hyperparameters are unchanged.
+
