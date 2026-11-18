@@ -1,0 +1,65 @@
+[
+  {
+    "number": "00",
+    "name": "Verify_Data_and_Patient_Splits",
+    "file": "00_Verify_Data_and_Patient_Splits.ipynb",
+    "purpose": "Verify the prepared MRI cache, class mapping and all patient-disjoint partitions. No training.",
+    "cells": 65
+  },
+  {
+    "number": "01",
+    "name": "Original_Models_Patient_Disjoint",
+    "file": "01_Original_Models_Patient_Disjoint.ipynb",
+    "purpose": "Train the original VGG16, standalone small ViT, direct CNN\u2013ViT fusion and TG-CViTNet. The small original ViT is distinct from contemporary ViT-B/16.",
+    "cells": 65
+  },
+  {
+    "number": "02",
+    "name": "Lambda_Sensitivity",
+    "file": "02_Lambda_Sensitivity.ipynb",
+    "purpose": "Evaluate \u03bb=0, 0.10, 0.30 and 0.50 (20 fits). Lock the choice using mean validation patient macro F1 before the test evaluations. At \u03bb=0 the decoder and modulation remain.",
+    "cells": 65
+  },
+  {
+    "number": "03",
+    "name": "Matched_Decoder_Control",
+    "file": "03_Matched_Decoder_Control.ipynb",
+    "purpose": "Compare residual guidance with the same decoder without modulation (10 fits). Shared initial tensors are matched within each fold; \u03bb=0.30 is fixed.",
+    "cells": 65
+  },
+  {
+    "number": "04",
+    "name": "Contemporary_Baselines",
+    "file": "04_Contemporary_Baselines.ipynb",
+    "purpose": "Train ResNet50, EfficientNet-B0, ConvNeXt-Tiny, ViT-B/16, Swin-Tiny and MobileViT-XXS on the same frozen partitions (30 fits).",
+    "cells": 65
+  },
+  {
+    "number": "05",
+    "name": "Calibration_and_Paired_Statistics",
+    "file": "05_Calibration_and_Paired_Statistics.ipynb",
+    "purpose": "Recompute patient-level Brier/ECE, reliability plots, paired accuracy bootstrap intervals and exact McNemar tests from completed out-of-fold predictions. No training.",
+    "cells": 65
+  },
+  {
+    "number": "06",
+    "name": "Localization_Diagnostics",
+    "file": "06_Localization_Diagnostics.ipynb",
+    "purpose": "Evaluate original attention maps at thresholds 0.30\u20130.70 with class-wise and patient-weighted overlap, precision, sensitivity and penalized pixel boundary distances. Original checkpoints and OOF reference CSV are supplied privately by the user.",
+    "cells": 65
+  },
+  {
+    "number": "07",
+    "name": "Resource_Profiling",
+    "file": "07_Resource_Profiling.ipynb",
+    "purpose": "Measure total parameters, registered inference GFLOPs and synchronized latency. Use the same GPU, float32, 20 warm-up calls and 100 repetitions for every model.",
+    "cells": 65
+  },
+  {
+    "number": "08",
+    "name": "ResNet_Guidance_Adaptation",
+    "file": "08_ResNet_Guidance_Adaptation.ipynb",
+    "purpose": "Run the exploratory ResNet50 encoder adaptation with the original ViT, residual guidance, \u03bb=0.30 and a decoder adapted to its native 7\u00d77 bottleneck. This does not isolate guidance from other component changes.",
+    "cells": 65
+  }
+]

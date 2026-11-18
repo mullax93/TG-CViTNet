@@ -1,0 +1,17 @@
+data/
+outputs/
+results/
+checkpoints/
+.env
+.env.*
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.mat
+*.nii*
+*.csv
+*.log
+__pycache__/
+.ipynb_checkpoints/
+.venv/

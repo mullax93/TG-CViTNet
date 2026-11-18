@@ -20,6 +20,8 @@ Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, 
 - [07 — Resource Profiling](notebooks/07_Resource_Profiling.ipynb): Measure total parameters, registered inference GFLOPs and synchronized latency. Use the same GPU, float32, 20 warm-up calls and 100 repetitions for every model.
 - [08 — ResNet Guidance Adaptation](notebooks/08_ResNet_Guidance_Adaptation.ipynb): Run the exploratory ResNet50 encoder adaptation with the original ViT, residual guidance, λ=0.30 and a decoder adapted to its native 7×7 bottleneck. This does not isolate guidance from other component changes.
 
+Private-repository notebooks can also be opened through Colab after signing in to the GitHub account with access. If that authorization is unavailable, download the notebook and use Colab **Upload notebook**.
+
 ## Data input and frozen splits
 
 This private preparation version expects the original preprocessed cache: `images.npy`, `masks.npy`, `labels.npy`, `patient_ids.npy`, and `metadata.csv`. It validates the exact cached file hashes before using the frozen numeric indices in `src/original_protocol_splits.json`. Images and masks are uint8 arrays of shape `(3064,224,224)`; masks are binary, labels are 1/2/3 (meningioma/glioma/pituitary), and patient identifiers define the grouping unit. Classification uses labels converted to 0/1/2. Use the same slice ordering; a newly prepared or reordered cache must not be combined with these indices. Raw-MAT-to-cache conversion is not supplied by this preparation version.
@@ -39,4 +41,3 @@ All test folds are patient-disjoint within the recorded five-fold protocol. Pati
 ## Saved outputs
 
 Histories, best validation checkpoints, per-slice probabilities, patient averages, environment details and summaries are saved to the configured Drive directory. Accuracy, macro precision/sensitivity/specificity/F1/AUC, Brier/ECE, paired tests, localization and resource measurements are implemented in the corresponding notebooks. Boundary distances use the resized pixel grid, not millimetres; empty maps receive the documented diagonal penalty. Registered GFLOPs can omit unregistered/fused operations and are distinct from synchronized measured latency. Third-party license notices are retained in `NOTICE.md` and `src/vendor/LICENSE`.
-

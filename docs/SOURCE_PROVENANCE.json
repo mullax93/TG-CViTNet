@@ -1,0 +1,32 @@
+{
+  "source_sha256_before_packaging": {
+    "original_models.py": "8a1dcc5f4c794ca4718f8afe2827d30e5b4e4bd83d07ca5f608cd87e8b14c152",
+    "original_vgg.py": "bacf4ca54b54b98f613f7e1582abd7d5ea20a12aa4416381231604eaf732666b",
+    "metrics.py": "3a5f49cc960ecfe236797910d099dd7dc76d861dbdeaf146952a24eb17fcf6c3",
+    "modern_models.py": "4b3d6eaa0b6027c6bac23ce11a4799deeaa942f8c8874fe65d2f1506cfec9b70",
+    "efficientnet_models.py": "8243264d46d8c72150282d75cdb1f0750a79239ba0096417d907346ccc238330",
+    "run_comparison.py": "543cc22272be9a9bc0ec3f37f17fdb3f29f5eeae5ec0a00f3cc84f8d2f2d5d81",
+    "run_efficientnet.py": "e79a8a41f52ccea0b7b1a6502ec4d1ae2cf341b632befffdf730d0fadc11e2a3",
+    "run_lambda_original.py": "a0643eb733243bc829b1b58a6ca6339a4856e72723b0cd3f3ec65ccc69066204",
+    "run_original_decoder_pair.py": "1deb24220b6bf71658e0333292a0dd13ff9bfdadcc158e79d75f6322ac037e3a",
+    "profile_resources.py": "799ad6650ca17542daeae8219128546ae83c671e06c50012a5a5a27a75f9a62f",
+    "audit_operations.py": "1f6643228f2a57b4b5404ec9d9371006186e6efd62c40e57007e9181f7a33419",
+    "localization_followup.py": "3db060cc3e11384d140f079be4442191f920af7bb515b61c5240548232c0961a",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/swin_backbone.py": "516b8bfc44d52b760b53a7e2b17cd31e9429049270608f05a96f0df08cbec313",
+    "vendor/swin_layers.py": "61d6c289644926f61b0db6de9580c4ac1e7a180a201bdf4e9c74316f9b3ff871",
+    "vendor/LICENSE": "db92f60da7afd1c6f5dd404d8b3d1496104032eaa65571b47bf6aacb3cccd9dd",
+    "original_protocol_splits.json": "a8be7c98a87a7db42778826acba6b09bdcb2bf8fdbfd6acb067ee0c0f798c34d",
+    "resnet_models.py": "da3825dab8c538b664a9e7d99ec9b80622658adb4bd72d0a229c9581ae974e8e",
+    "run_resnet_guidance.py": "d626338adb12ae759659352c68566319294ae3f70ad1cec96b5378ceb6352bcb",
+    "profile_resnet.py": "34b5a476e5fb3016af37fe615f8e86cbd85b9ac27bc272609f608eec98ce90fc"
+  },
+  "packaging_changes": [
+    "Remove unused comparison family",
+    "Add a named registry for direct fusion, original ViT and EfficientNet",
+    "Make historical prediction comparisons optional",
+    "Add standalone documented notebook cells and data validation"
+  ],
+  "training_policy": "Original frozen five patient-disjoint folds; one fit per fold, seeds42-46; not repeated seeds within a fold.",
+  "historical_reproduction": "New fits do not guarantee bitwise equality to historical checkpoints or reported archived metrics."
+}
