@@ -5,7 +5,7 @@ Last Update: 4 December 2026
 
 Start with [TG_CViTNet_All_in_One.ipynb](../notebooks/TG_CViTNet_All_in_One.ipynb), or [open it directly in Colab](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/notebooks/TG_CViTNet_All_in_One.ipynb).
 
-1. Select a Python 3.12 GPU runtime for training.
+1. Select a GPU runtime for training.
 2. Choose the experiments using the first cell's checkboxes and set your own Drive output folder.
 3. Select **Runtime → Run all**. Connect your own Google Drive when prompted.
 4. Inspect the compact previews at the end. PDFs, PNGs, CSVs and LaTeX tables remain in the printed Drive output folders.
@@ -48,3 +48,5 @@ The notebook pins source commit `dda2ca39cd1e89da4f24a586905007c87207dda6` and c
 Validation covered the live public source download, exact source hashes, restoration of the original runtime split bytes, all 1,024 mode/selection combinations, rejection of altered source files, own-model/image-wise argument forwarding, and stopping after a simulated failed stage. See [validation record](MASTER_NOTEBOOK_VALIDATION.json). The complete GPU experiments were not rerun to add this wrapper; historical bitwise scores are not guaranteed across hardware/software.
 
 The notebooks folder contains only the main workflow and optional Publication_Figures.ipynb. Previous separate notebooks remain in Git history.
+
+Colab setup automatically creates an isolated Python 3.12 environment when the notebook kernel uses a different Python version. The kernel itself is not replaced; training dependencies and experiment subprocesses use the verified Python 3.12 environment. Reopen the current notebook from GitHub if an older copy stops at a kernel-version assertion.

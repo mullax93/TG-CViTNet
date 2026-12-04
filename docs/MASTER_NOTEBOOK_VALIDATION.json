@@ -15,5 +15,14 @@
   "all_cells_syntax_valid": true,
   "no_saved_outputs": true,
   "full_gpu_training_executed": false,
-  "validation_scope": "Source download/integrity, experiment dispatch and state handling. Existing validated training/data/report implementations reused unchanged."
+  "validation_scope": "Source download/integrity, experiment dispatch and state handling. Existing validated training/data/report implementations reused unchanged.",
+  "kernel_version_bootstrap": {
+    "date": "2026-12-04",
+    "strict_kernel_python312_assertion_removed": true,
+    "isolated_training_python": "3.12",
+    "newer_kernel_dispatch_and_existing_env_reuse_checked": true,
+    "actual_linux_kernel": "3.14.4",
+    "actual_created_training_python": "3.12.16",
+    "integration_scope": "Actual interpreter/venv creation via predownloaded official uv binary; package installer invocation checked separately; not a full live Colab run."
+  }
 }

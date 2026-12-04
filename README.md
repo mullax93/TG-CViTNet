@@ -13,7 +13,7 @@ Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Networ
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/notebooks/TG_CViTNet_All_in_One.ipynb)
 
-Open **[TG_CViTNet_All_in_One.ipynb](notebooks/TG_CViTNet_All_in_One.ipynb)**, select a Python 3.12 GPU runtime, choose the experiments in the first settings cell, and select **Runtime → Run all**. Connect your own Google Drive when prompted. The notebook automatically downloads and verifies the official Figshare data, prepares the cache, runs the selected experiments, and generates figures plus CSV/LaTeX tables from your own results.
+Open **[TG_CViTNet_All_in_One.ipynb](notebooks/TG_CViTNet_All_in_One.ipynb)**, select a GPU runtime, choose the experiments in the first settings cell, and select **Runtime → Run all**. Connect your own Google Drive when prompted. The notebook automatically downloads and verifies the official Figshare data, prepares the cache, runs the selected experiments, and generates figures plus CSV/LaTeX tables from your own results.
 
 The `notebooks/` folder contains only two files:
 
@@ -74,3 +74,5 @@ The recorded A100 environment used **Python 3.12.3, TensorFlow 2.20.0, Keras 3.1
 Fixed seeds and partitions do not guarantee identical historical decimal scores across software/hardware. Architecture development and follow-up analyses reused this cohort; their estimates remain exploratory and do not establish statistical superiority or external clinical generalization. Full GPU training was not repeated to package the compact notebook. [Workflow validation record](docs/MASTER_NOTEBOOK_VALIDATION.json).
 
 No MRI arrays, masks, patient-level prediction records, weights, private Drive links, manuscript files or conversation exports are committed. See [NOTICE.md](NOTICE.md) for project/third-party licensing information.
+
+Colab setup automatically creates an isolated Python 3.12 environment when the notebook kernel uses a different Python version. The kernel itself is not replaced; training dependencies and experiment subprocesses use the verified Python 3.12 environment. Reopen the current notebook from GitHub if an older copy stops at a kernel-version assertion.
