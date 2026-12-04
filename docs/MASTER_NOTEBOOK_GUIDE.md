@@ -3,7 +3,7 @@
 Author: Mustafa Mulla  
 Last Update: 4 December 2026
 
-Start with [TG_CViTNet_All_in_One.ipynb](../TG_CViTNet_All_in_One.ipynb), or [open it directly in Colab](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/TG_CViTNet_All_in_One.ipynb).
+Start with [TG_CViTNet_All_in_One.ipynb](../notebooks/TG_CViTNet_All_in_One.ipynb), or [open it directly in Colab](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/notebooks/TG_CViTNet_All_in_One.ipynb).
 
 1. Select a Python 3.12 GPU runtime for training.
 2. Choose the experiments using the first cell's checkboxes and set your own Drive output folder.
@@ -39,7 +39,7 @@ Figures and tables come from the user's own held-out predictions. The final cell
 
 `CUSTOM_RESULT_DIR` imports completed predictions from an own model after the data/split/held-out-patient checks described in the [result comparison guide](RESULT_REPRODUCTION.md). It does not train an arbitrary custom architecture automatically. For model development, edit the downloaded code before training and use a new project/results folder. Re-running the source setup restores the pinned implementation.
 
-Figure2/Table2 require separately trained image-wise fold outputs through `IMAGEWISE_FOLD_RESULTS`; this master notebook does not perform image-wise training. Figure1 is an architecture schematic and is excluded. Table7 is a cited literature comparison, not a model-training output. Optional Notebook06 supports the author's original archived checkpoints; same-run localization is already integrated in this workflow. Missing inputs are reported, never replaced with paper values.
+Figure2/Table2 require separately trained image-wise fold outputs through `IMAGEWISE_FOLD_RESULTS`; this master notebook does not perform image-wise training. Figure1 is an architecture schematic and is excluded. Table7 is a cited literature comparison, not a model-training output. Optional the archived-checkpoint CLI in src/localization_followup.py supports the author's original archived checkpoints; same-run localization is already integrated in this workflow. Missing inputs are reported, never replaced with paper values.
 
 ## Source version and checks
 
@@ -47,4 +47,4 @@ The notebook pins source commit `dda2ca39cd1e89da4f24a586905007c87207dda6` and c
 
 Validation covered the live public source download, exact source hashes, restoration of the original runtime split bytes, all 1,024 mode/selection combinations, rejection of altered source files, own-model/image-wise argument forwarding, and stopping after a simulated failed stage. See [validation record](MASTER_NOTEBOOK_VALIDATION.json). The complete GPU experiments were not rerun to add this wrapper; historical bitwise scores are not guaranteed across hardware/software.
 
-Notebooks 00–09 remain available for focused experiments and do not need to be run first.
+The notebooks folder contains only the main workflow and optional Publication_Figures.ipynb. Previous separate notebooks remain in Git history.

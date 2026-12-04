@@ -1,94 +1,66 @@
-# TG-CViTNet — patient-disjoint Colab experiments
-
+# TG-CViTNet — patient-disjoint MRI classification
 
 **Author:** Mustafa Mulla  
-**Prepared:** 18 November 2026  
 **Public release:** 4 December 2026  
-**Last Update:** 4 December 2026  
-**Repository status:** public code release following manuscript acceptance.
+**Last Update:** 4 December 2026
 
-
-Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network for Patient-Disjoint Brain Tumor MRI Classification*.
-
-
-## Publication
-
-Mustafa Mulla. *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network for Patient-Disjoint Brain Tumor MRI Classification*. Medical Engineering & Physics (2026).
+Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network for Patient-Disjoint Brain Tumor MRI Classification*, Medical Engineering & Physics (2026).
 
 - **DOI:** [10.1088/1873-4030/aec885](https://doi.org/10.1088/1873-4030/aec885)
-- **Publisher page:** [Read the article on IOPscience](https://iopscience.iop.org/article/10.1088/1873-4030/aec885)
+- **Article:** [IOPscience](https://iopscience.iop.org/article/10.1088/1873-4030/aec885)
 
-## Start here — one Colab notebook
+## Start with the main notebook
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/TG_CViTNet_All_in_One.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/notebooks/TG_CViTNet_All_in_One.ipynb)
 
-Open **[TG_CViTNet_All_in_One.ipynb](TG_CViTNet_All_in_One.ipynb)**, choose the experiments in the first settings cell, select a Python 3.12 GPU runtime, and use **Runtime → Run all**. The notebook loads the reviewed implementation, downloads/prepares/verifies the official Figshare data if needed, trains the selected models, and produces figures plus CSV/LaTeX tables from your own results. Connect your own Google Drive when prompted so data, checkpoints and reports persist.
+Open **[TG_CViTNet_All_in_One.ipynb](notebooks/TG_CViTNet_All_in_One.ipynb)**, select a Python 3.12 GPU runtime, choose the experiments in the first settings cell, and select **Runtime → Run all**. Connect your own Google Drive when prompted. The notebook automatically downloads and verifies the official Figshare data, prepares the cache, runs the selected experiments, and generates figures plus CSV/LaTeX tables from your own results.
 
-The default is the original six-model ablation experiment (30 fits). Disable historical ablations for the four-model core (20 fits). Lambda sensitivity, decoder control, contemporary baselines, ResNet guidance and resource profiling are optional checkboxes. Every training experiment together requires 95 fits; do not select all unless you intend to run them. **Reports only**, **Development smoke**, and **Verify data only** modes are also available.
+The `notebooks/` folder contains only two files:
 
-The main notebook has 14 cells, with shared setup/orchestration code collapsed for readability. It downloads an immutable, checksum-verified source revision; it does not follow unreviewed changes to the repository's default branch. [Workflow and output guide](docs/MASTER_NOTEBOOK_GUIDE.md). Separate notebooks below remain optional for focused experiments.
-
-## Where the experiments were run
-
-
-The model-training and GPU-inference experiments were run in **Google Colab**. Data and checkpoints were kept on Google Drive; the prepared data cache was copied to the Colab runtime's `/content` storage for execution, and results were saved back to Drive.
-
-
-| Work | Recorded execution environment |
+| Notebook | When to use it |
 |---|---|
-| Matched decoder-control and ResNet-guidance revision training | NVIDIA **A100-SXM4-40GB** in Google Colab |
-| Reported parameter/GFLOPs/latency benchmark comparisons | NVIDIA **A100-SXM4-40GB**, float32, 20 warm-up calls and 100 timed repetitions |
-| Frozen-checkpoint localization/inference follow-up | NVIDIA **L4** in Google Colab; reported separately from the original archived predictions |
-| Repository preparation, CPU checks and reporting/postprocessing | A local **Windows workstation**; these checks are not full GPU-training results |
+| [TG_CViTNet_All_in_One.ipynb](notebooks/TG_CViTNet_All_in_One.ipynb) | Main workflow: data → training → figures and tables. Experiment selections are checkboxes; shared setup cells are collapsed. |
+| [Publication_Figures.ipynb](notebooks/Publication_Figures.ipynb) | Optional: regenerate figures and tables from a completed run, without training again. |
 
+No separate experiment notebooks need to be run first. The main notebook already generates the reports; `Publication_Figures` is useful for later replotting. Shared implementations remain readable under `src/`. Earlier separate notebooks remain in Git history.
 
-The recorded A100 runs used **Python 3.12.3, TensorFlow 2.20.0 and Keras 3.13.2** with float32 computation and deterministic TensorFlow operations requested. The reproduction notebooks target Python 3.12 and pin NumPy 2.0.2, scikit-learn 1.6.1 and SciPy 1.16.3 in addition to TensorFlow/Keras. These pins describe the supplied reproduction environment; separate historical postprocessing records can use different analysis-library versions.
+## Choose experiments
 
+The default runs the six original architectures, including two historical cross-attention ablations (**30 fits**). Disable `INCLUDE_HISTORICAL_ABLATIONS` for the four-model core (**20 fits**).
 
-Colab GPU availability varies. Keep every model in a resource-comparison run on the same GPU/runtime; A100 timings and L4 timings should not be combined into one hardware ranking. A fixed seed and frozen patient splits do not guarantee bitwise-identical outputs across GPU types or software versions.
+| Optional selection | Additional fits |
+|---|---:|
+| Lambda sensitivity: 0, 0.10, 0.30, 0.50 | 20 |
+| Matched residual-guidance / auxiliary-decoder control | 10 |
+| ResNet50, EfficientNet-B0, ConvNeXt-Tiny, ViT-B/16, Swin-Tiny, MobileViT-XXS | 30 |
+| ResNet-guidance adaptation | 5 |
 
+Selecting every training experiment schedules **95 fits**. Resource profiling is a separate optional measurement. The notebook also provides **Reports only**, **Development smoke**, and **Verify data only** modes. Smoke checks are development checks, not manuscript results. See the [main workflow guide](docs/MASTER_NOTEBOOK_GUIDE.md).
 
-## Optional separate notebooks
+## Data and training protocol
 
+Data come from the [original public Figshare record](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427/8), DOI [10.6084/m9.figshare.1512427.v8](https://doi.org/10.6084/m9.figshare.1512427.v8). The source download is approximately 0.88 GB. No Figshare API key, Kaggle account or GitHub token is required. Dataset access/license terms remain with the provider; Drive sign-in is for the user's own storage.
 
-Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Missing data are downloaded/prepared automatically in Cell5. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
+Verified downloads and the prepared cache persist in Drive. The data step restores the exact original ordering and checks all five cache hashes, **3,064 slices, 233 patients**, class labels, zero train/validation/test patient overlap, and one held-out test assignment per slice. MRI and mask arrays are uint8, shape `(3064,224,224)`; masks are binary. Cache labels 1/2/3 mean meningioma/glioma/pituitary and are converted to 0/1/2 for classification. Do not combine the frozen indices with reordered or differently prepared data. NumPy 2.0.2, h5py 3.14.0 and OpenCV 4.11.0.86 are pinned; later OpenCV versions change border-pixel rounding. [Data validation record](docs/DATA_PREPARATION_VALIDATION.json).
 
+Training uses five frozen patient-disjoint folds, seeds 42–46 (one seed per fold), random initialization, batch 8, Adam 1e-4, at most 50 epochs, best validation classification-accuracy checkpoint, early stopping patience 10, and ReduceLROnPlateau on validation loss (factor 0.5, patience 5, minimum 1e-7). Patient predictions average slice probability vectors before argmax. Classification inference requires only the MRI. Lambda is locked from validation patient macro F1 before test evaluation; the decoder control matches initial tensors within each fold.
 
-- [00 — Verify Data and Patient Splits](notebooks/00_Verify_Data_and_Patient_Splits.ipynb): Verify the prepared MRI cache, class mapping and all patient-disjoint partitions. No training.
-- [01 — Original Models Patient Disjoint](notebooks/01_Original_Models_Patient_Disjoint.ipynb): Train the four core models and, by default, both historical cross-attention ablations (six models / 30 fits). Disable INCLUDE_HISTORICAL_ABLATIONS for the four-model / 20-fit core. Figures and CSV/LaTeX tables are generated automatically.
-- [02 — Lambda Sensitivity](notebooks/02_Lambda_Sensitivity.ipynb): Evaluate λ=0, 0.10, 0.30 and 0.50 (20 fits). Lock the choice using mean validation patient macro F1 before the test evaluations. At λ=0 the decoder and modulation remain.
-- [03 — Matched Decoder Control](notebooks/03_Matched_Decoder_Control.ipynb): Compare residual guidance with the same decoder without modulation (10 fits). Shared initial tensors are matched within each fold; λ=0.30 is fixed.
-- [04 — Contemporary Baselines](notebooks/04_Contemporary_Baselines.ipynb): Train ResNet50, EfficientNet-B0, ConvNeXt-Tiny, ViT-B/16, Swin-Tiny and MobileViT-XXS on the same frozen partitions (30 fits).
-- [05 — Calibration and Paired Statistics](notebooks/05_Calibration_and_Paired_Statistics.ipynb): Recompute patient-level Brier/ECE, reliability plots, paired accuracy bootstrap intervals and exact McNemar tests from completed out-of-fold predictions. No training.
-- [06 — Localization Diagnostics](notebooks/06_Localization_Diagnostics.ipynb): Evaluate original attention maps at thresholds 0.30–0.70 with class-wise and patient-weighted overlap, precision, sensitivity and penalized pixel boundary distances. Original checkpoints and OOF reference CSV are supplied privately by the user.
-- [07 — Resource Profiling](notebooks/07_Resource_Profiling.ipynb): Measure total parameters, registered inference GFLOPs and synchronized latency. Use the same GPU, float32, 20 warm-up calls and 100 repetitions for every model.
-- [08 — ResNet Guidance Adaptation](notebooks/08_ResNet_Guidance_Adaptation.ipynb): Run the exploratory ResNet50 encoder adaptation with the original ViT, residual guidance, λ=0.30 and a decoder adapted to its native 7×7 bottleneck. This does not isolate guidance from other component changes.
+Compatible completed folds are reused. Interrupted incomplete fits restart; mid-epoch recovery is not promised. Changed code/protocol identities require a new project/results folder. The main notebook downloads an immutable, checksum-verified source revision and preserves the same frozen split bytes as the earlier Colab notebooks.
 
+## Outputs and your own model
 
-- [09 — Replot Your Training Results](notebooks/09_Publication_Figures.ipynb): Optional regeneration of plots from completed runs. Training notebooks 01–04 and 08 already create a compact overview and PDF/PNG figures automatically. Every score comes from your own run; no preset manuscript values. See [automatic figures and required inputs](docs/FIGURE_REPRODUCTION.md).
+The final cells show compact figure and patient-table previews. Separate PDFs/PNGs, full-precision CSVs, LaTeX snippets, `ALL_TABLES.md` and coverage manifests are saved in the run's output folder. Values come from the user's own predictions; missing experiments are never filled with the paper's values. Localization includes additional best-checkpoint inference and spatial calculations, without fitting the model again.
 
-Open a notebook in Colab using its public GitHub URL, or download it and use Colab **Upload notebook**. No repository access token is required.
+Set `CUSTOM_RESULT_DIR` and `CUSTOM_MODEL_NAME` to compare a completed own-model run. Data/split hashes, slice indices, patients, labels and held-out folds are checked before comparison. This imports predictions; it does not train arbitrary custom architectures automatically. See [result/table coverage and custom-model format](docs/RESULT_REPRODUCTION.md) and [figure definitions](docs/FIGURE_REPRODUCTION.md).
 
+Figure1 is an architecture schematic and is excluded. Figure2/Table2 require separately trained image-wise fold outputs; the main workflow performs patient-disjoint training. Table7 is a cited literature comparison, not a training result. Resource timing requires the profiling option on the same GPU. Original archived checkpoints/predictions are not bundled; new training supplies its own checkpoints and predictions.
 
-## Automatic tables and your own model
+## Recorded execution environment
 
-Training notebooks generate compact previews, full-precision CSVs, LaTeX snippets and a combined report from the user's own completed folds. Notebooks05–07 also export their calibration, localization and resource tables. Set CUSTOM_RESULT_DIR in Notebook01, Notebook04 or Notebook09 to compare your model after data/split and held-out prediction checks. See [the complete result/table guide and candidate format](docs/RESULT_REPRODUCTION.md).
+Training and GPU inference were performed in **Google Colab**, using Google Drive for persistent data/results and `/content` for runtime-local data. Recorded revision training and parameter/GFLOPs/latency comparisons used **NVIDIA A100-SXM4-40GB**; frozen-checkpoint localization follow-up also used **NVIDIA L4**, reported separately. Local Windows checks were preparation/postprocessing, not full GPU experiments.
 
-No paper result values are used as fallback inputs. Table2 needs a separate image-wise experiment; Table7 is a cited literature comparison, not a training output. Full training is not guaranteed to reproduce historical decimals across hardware/software.
+The recorded A100 environment used **Python 3.12.3, TensorFlow 2.20.0, Keras 3.13.2**, float32 and requested deterministic operations. The reproduction environment pins Python 3.12, NumPy 2.0.2, scikit-learn 1.6.1, SciPy 1.16.3 and the dependencies in `requirements.txt`. Resource comparisons use the same GPU/runtime, 20 warm-up calls and 100 timed repetitions. A100 and L4 timings must not be combined into one hardware ranking.
 
-## Data input and frozen splits
+Fixed seeds and partitions do not guarantee identical historical decimal scores across software/hardware. Architecture development and follow-up analyses reused this cohort; their estimates remain exploratory and do not establish statistical superiority or external clinical generalization. Full GPU training was not repeated to package the compact notebook. [Workflow validation record](docs/MASTER_NOTEBOOK_VALIDATION.json).
 
-
-The data notebooks automatically download the original [public Figshare files](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427/8) if the verified cache is absent. Downloads resume and are checksum-checked; the original numeric MAT order, MRI/mask processing and all five cache SHA256 values are validated before training. No Figshare API key or Kaggle account is required. The resulting cache is: `images.npy`, `masks.npy`, `labels.npy`, `patient_ids.npy`, and `metadata.csv`. It validates the exact cached file hashes before using the frozen numeric indices in `src/original_protocol_splits.json`. Images and masks are uint8 arrays of shape `(3064,224,224)`; masks are binary, labels are 1/2/3 (meningioma/glioma/pituitary), and patient identifiers define the grouping unit. Classification uses labels converted to 0/1/2. Use the same slice ordering; a newly prepared or reordered cache must not be combined with these indices. Raw-MAT-to-cache conversion is supplied in `src/prepare_figshare_cache.py`; keep NumPy 2.0.2, h5py 3.14.0 and OpenCV 4.11.0.86. Later OpenCV interpolation versions can change border-pixel rounding and fail the exact cache check.
-
-
-MRI data originate from the public Cheng/Figshare brain-tumor dataset (DOI `10.6084/m9.figshare.1512427`). Dataset access and license terms remain with its provider. No MRI data, masks, patient identifiers, prediction CSVs, trained weights, private Drive links, manuscript files or conversation exports are committed here. Notebook06 needs privately supplied original weights/OOF CSV in addition to the cache.
-
-
-## Training and evaluation policy
-
-
-Five frozen patient-disjoint folds; seeds 42–46 (one seed per fold). MRI-only classification at inference. Training uses random initialization, batch 8, Adam 1e-4, at most 50 epochs, best validation classification-accuracy checkpoint, early stopping patience 10, and ReduceLROnPlateau on validation loss (factor 0.5, patience 5, minimum 1e-7). New fits are separate from archived manuscript estimates; matching a seed does not guarantee bitwise equality across software/hardware.
-
-
-All test folds are patient-disjoint within the recorded five-fold protocol. Patient predictions average slice probability vectors before argmax. Follow-up training and diagnostics remain exploratory on the existing cohort. The lambda study locks its weight from validation patient macro F1 before test evaluation. The decoder control uses identical initial tensors within each fold. Code/data/protocol hashes guard reuse of completed folds; incomplete fits restart from scratch. New output folders are required if code or settings change. Same-seed runs on different hardware/software are not guaranteed to reproduce archived decimal values exactly.
+No MRI arrays, masks, patient-level prediction records, weights, private Drive links, manuscript files or conversation exports are committed. See [NOTICE.md](NOTICE.md) for project/third-party licensing information.

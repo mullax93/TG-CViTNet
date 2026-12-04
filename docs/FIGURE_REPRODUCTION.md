@@ -6,7 +6,7 @@ Article: [10.1088/1873-4030/aec885](https://doi.org/10.1088/1873-4030/aec885)
 
 ## Normal use: train, then inspect the figures
 
-Notebooks **01, 02, 03, 04 and 08** call the shared plotting module automatically after full training completes. Run the existing notebook normally with `RUN_FULL_EXPERIMENT=True`. The same run cell first waits for successful training and then renders the plots. No accuracy, F1, Dice, sensitivity or other score needs to be typed into plotting code. No manuscript result values are supplied as plot inputs.
+The **main all-in-one notebook** calls the shared plotting module automatically after full training completes. Choose `MODE="Full experiments"` and the desired experiment checkboxes, then run all cells. The same run cell first waits for successful training and then renders the plots. No accuracy, F1, Dice, sensitivity or other score needs to be typed into plotting code. No manuscript result values are supplied as plot inputs.
 
 Each run saves a compact `overview.png`, separate 300 dpi PNGs, vector PDFs and `figure_manifest.json` under its own `figures/` directory. `LATEST_FIGURES.json` points to the newest plot folder. The final notebook cell displays the compact overview. The shared plot implementation cells are collapsed for readability. All original training/model/optimizer/scheduler code remains unchanged.
 
@@ -14,17 +14,17 @@ The plotter rejects incomplete folds, development-smoke results, inconsistent ex
 
 ## Which figures are generated
 
-| Notebook | Automatic output |
+| Main notebook selection | Automatic output |
 |---|---|
-| 01 Original Models | Patient-accuracy comparison (Figure 3), class sensitivity (Figure 4), pooled confusion matrix (Figure 5), ROC (Figure 6), localization examples (Figure 7), patient Dice/correctness (Figure 8), reliability (Figure 9), plus a compact classification comparison |
-| 02 Lambda Sensitivity | Four-panel patient/slice accuracy and F1 comparison of all tested loss weights; the existing validation-only lambda selection is recorded and never changed from test plots |
-| 03 Matched Decoder Control | Four-panel classification comparison of residual guidance and auxiliary decoder, using their own five-fold predictions |
-| 04 Contemporary Baselines | Four-panel classification comparison of the baselines actually trained in that run |
-| 08 ResNet Guidance Adaptation | Four-panel patient/slice accuracy and F1 summary of the completed adaptation |
+| Original models | Patient-accuracy comparison (Figure 3), class sensitivity (Figure 4), pooled confusion matrix (Figure 5), ROC (Figure 6), localization examples (Figure 7), patient Dice/correctness (Figure 8), reliability (Figure 9), plus a compact classification comparison |
+| Lambda sensitivity | Four-panel patient/slice accuracy and F1 comparison of all tested loss weights; the existing validation-only lambda selection is recorded and never changed from test plots |
+| Decoder control | Four-panel classification comparison of residual guidance and auxiliary decoder, using their own five-fold predictions |
+| Contemporary baselines | Four-panel classification comparison of the baselines actually trained in that run |
+| ResNet guidance | Four-panel patient/slice accuracy and F1 summary of the completed adaptation |
 
-Figure 1 is intentionally excluded. Figure 3 contains only architectures actually trained in the supplied run. Notebook01 can train all six original ablations; INCLUDE_HISTORICAL_ABLATIONS=False limits the experiment to the four-model core. No architecture is filled with old scores. Figure styles follow the article, while axes and bar counts accommodate the user's results. Exact publisher typography or identical image bytes are not guaranteed.
+Figure 1 is intentionally excluded. Figure 3 contains only architectures actually trained in the supplied run. the main notebook's original-model experiment can train all six original ablations; INCLUDE_HISTORICAL_ABLATIONS=False limits the experiment to the four-model core. No architecture is filled with old scores. Figure styles follow the article, while axes and bar counts accommodate the user's results. Exact publisher typography or identical image bytes are not guaranteed.
 
-**Figure 2 cannot be calculated from patient-disjoint training alone.** If actual image-wise training results are available, supply `--imagewise path/to/imagewise_fold_metrics.csv` when calling the plotting module (or use the optional Notebook09 field). This CSV must contain `model,fold,accuracy`, with five actual fold rows for each of `vgg16_original` and `tgcvit_original`; accuracy is a fraction in [0,1]. These are machine-exported fold metrics, not a manually entered paper mean/SD. The plotter calculates both mean and sample SD. Without this input Figure 2 is explicitly marked unavailable; no published values are substituted.
+**Figure 2 cannot be calculated from patient-disjoint training alone.** If actual image-wise training results are available, supply `--imagewise path/to/imagewise_fold_metrics.csv` when calling the plotting module (or use the optional Publication_Figures.ipynb field). This CSV must contain `model,fold,accuracy`, with five actual fold rows for each of `vgg16_original` and `tgcvit_original`; accuracy is a fraction in [0,1]. These are machine-exported fold metrics, not a manually entered paper mean/SD. The plotter calculates both mean and sample SD. Without this input Figure 2 is explicitly marked unavailable; no published values are substituted.
 
 ## Localization after original-model training
 
@@ -38,7 +38,7 @@ Figure 8 averages Dice within each patient and determines patient correctness fr
 
 ## Replot completed results without training again
 
-Notebook **09** is optional: it calls the same module on an existing completed output directory. Alternatively:
+**Publication_Figures.ipynb** is optional: it calls the same module on an existing completed output directory. Alternatively:
 
 ```bash
 python src/post_training_figures.py --kind original --results /path/to/original_models --data /path/to/original_cache

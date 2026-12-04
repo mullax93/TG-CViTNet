@@ -5,7 +5,7 @@ Updated: 4 December 2026
 
 ## What Run all produces
 
-After the full five-fold experiment, notebooks 01–04 and 08 automatically run the shared figure and table exporter. No manuscript accuracy, F1, Dice or other result is entered into this exporter. It recalculates metrics from the user's saved held-out probabilities and localization outputs. The notebook displays one compact figure overview and a patient-classification table. The output folder contains:
+After the full five-fold experiment, the main all-in-one notebook automatically runs the shared figure and table exporter. No manuscript accuracy, F1, Dice or other result is entered into this exporter. It recalculates metrics from the user's saved held-out probabilities and localization outputs. The notebook displays one compact figure overview and a patient-classification table. The output folder contains:
 
 - Vector PDFs and PNG figures.
 - Numeric CSVs with full-precision values and explicitly named aggregation levels.
@@ -20,20 +20,20 @@ After the full five-fold experiment, notebooks 01–04 and 08 automatically run 
 |---|---|
 | 1 — configuration | The run's saved protocol; an accompanying configuration table is exported |
 | 2 — image-wise | Optional separately trained image-wise fold CSV; only supplied metrics are exported |
-| 3 — original comparison | Notebook01 raw probabilities, summarized over five held-out folds |
-| 4 — ablations | Notebook01 core models plus optional historical cross-attention models |
+| 3 — original comparison | the main notebook's original-model experiment raw probabilities, summarized over five held-out folds |
+| 4 — ablations | the main notebook's original-model experiment core models plus optional historical cross-attention models |
 | 5 — paired statistics | Same-patient OOF predictions: patient-cluster slice bootstrap, patient bootstrap, exact McNemar, and separately labeled Holm correction |
 | 6 — localization associations | Same-run Dice/IoU, patient correctness, mean/median Dice, patient bootstrap, and mean-mask-area Spearman correlations |
 | 7 — literature | Not a model-training output; published comparator values require their original citations and manual source assessment |
-| 8 — calibration | Actual OOF probabilities, at slice/patient level and one-vs-rest; also exported by Notebook05 |
+| 8 — calibration | Actual OOF probabilities, at slice/patient level and one-vs-rest; also exported by the main notebook's automatic calibration reporting |
 | 9 — class/size localization | Mean slice overlap within each patient, then class and patient mean-area tertiles |
-| 10 — lambda | Notebook02 test metrics/localization and the already locked validation-only selection |
-| 11–12 — modern comparisons | Notebook04; completed TG-CViTNet/VGG16 anchors in the sibling `original_models` directory are included only after data/split checks |
-| 13 — resources | Notebook07 measured JSONs; same hardware/precision required; ConvNeXt FLOPs use its checked equivalent graph while timing uses the original graph |
-| 14–15 — threshold/class localization | Notebook01 post-training inference at the five specified thresholds, or Notebook06's completed archived-map analysis |
-| 16 — matched decoder | Notebook03 raw predictions plus per-fold Dice/IoU |
+| 10 — lambda | the main notebook's lambda experiment test metrics/localization and the already locked validation-only selection |
+| 11–12 — modern comparisons | the main notebook's contemporary-baseline experiment; completed TG-CViTNet/VGG16 anchors in the sibling `original_models` directory are included only after data/split checks |
+| 13 — resources | the main notebook's resource-profiling option measured JSONs; same hardware/precision required; ConvNeXt FLOPs use its checked equivalent graph while timing uses the original graph |
+| 14–15 — threshold/class localization | the main notebook's original-model experiment post-training inference at the five specified thresholds, or the archived-checkpoint CLI in src/localization_followup.py's completed archived-map analysis |
+| 16 — matched decoder | the main notebook's decoder-control experiment raw predictions plus per-fold Dice/IoU |
 
-For all six original ablations, leave `INCLUDE_HISTORICAL_ABLATIONS=True` in Notebook01. This runs **30 fits** (six models × five folds). Setting it to False runs the four-model core (20 fits) and reports only those architectures. The two added graph builders come from the original code archive and passed forward/minibatch compatibility checks; no complete GPU retraining is claimed as part of packaging this code. Existing core model factories, augmentation, optimizer, scheduler and checkpoint selection are preserved.
+For all six original ablations, leave `INCLUDE_HISTORICAL_ABLATIONS=True` in the main notebook's original-model experiment. This runs **30 fits** (six models × five folds). Setting it to False runs the four-model core (20 fits) and reports only those architectures. The two added graph builders come from the original code archive and passed forward/minibatch compatibility checks; no complete GPU retraining is claimed as part of packaging this code. Existing core model factories, augmentation, optimizer, scheduler and checkpoint selection are preserved.
 
 Tables are generated per experiment rather than pooling unrelated runs. A lambda model's localization must not be attached to a different classification model. Direct fusion has no supervised spatial output: its missing Dice is not zero. Missing FLOP measurements likewise remain missing, not zero.
 
@@ -51,7 +51,7 @@ The new Table5 exporter follows the archived analysis code's sample counts rathe
 
 Train your model on the same recorded train/validation partitions. Choose its checkpoint using validation only, then export its held-out predictions. A model implemented in PyTorch or another framework can use the same result interface; it does not have to be a Keras model.
 
-Set `CUSTOM_RESULT_DIR` and `CUSTOM_MODEL_NAME` in Notebook01, Notebook04 or the optional Notebook09. No manual metric values are supplied. The exporter checks cache/split identity and the exact mapping of slice index → patient, true class and test fold before comparing predictions. Candidate model identities may differ from the reference model, but its own five folds must have one consistent experiment identity. Different methods or initialization histories remain an exploratory comparison, not a causal isolation of architectural changes.
+Set `CUSTOM_RESULT_DIR` and `CUSTOM_MODEL_NAME` in the main notebook or optional Publication_Figures notebook. No manual metric values are supplied. The exporter checks cache/split identity and the exact mapping of slice index → patient, true class and test fold before comparing predictions. Candidate model identities may differ from the reference model, but its own five folds must have one consistent experiment identity. Different methods or initialization histories remain an exploratory comparison, not a causal isolation of architectural changes.
 
 Expected directory:
 
@@ -83,7 +83,7 @@ record = {
 
 Probabilities must be N×3, finite, nonnegative, sum to one, and follow meningioma/glioma/pituitary order. Use zero-based labels 0/1/2 here; the original cache labels.npy uses 1/2/3. Across the five folds all 3,064 slice indices must occur exactly once and all 233 patients must be disjoint between test folds. A comparison cannot be made from five accuracy numbers alone. Localization is optional for custom classifiers; absent attention predictions are not invented.
 
-The optional Notebook09 rerenders these completed outputs without training again. CLI equivalent:
+The optional Publication_Figures.ipynb rerenders these completed outputs without training again. CLI equivalent:
 
 ```bash
 python src/post_training_figures.py --kind original \
