@@ -26,7 +26,8 @@
     "Add a named registry for direct fusion, original ViT and EfficientNet",
     "Make historical prediction comparisons optional",
     "Add standalone documented notebook cells and data validation",
-    "Compact numeric split storage; every decoded index/order and original runtime JSON SHA256 verified unchanged"
+    "Compact numeric split storage; every decoded index/order and original runtime JSON SHA256 verified unchanged",
+    "Automatic post-training plots from user run outputs; training/model implementations unchanged; remove preset figure-score inputs"
   ],
   "training_policy": "Original frozen five patient-disjoint folds; one fit per fold, seeds42-46; not repeated seeds within a fold.",
   "historical_reproduction": "New fits do not guarantee bitwise equality to historical checkpoints or reported archived metrics."

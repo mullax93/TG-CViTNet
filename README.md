@@ -54,7 +54,7 @@ Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, 
 - [08 — ResNet Guidance Adaptation](notebooks/08_ResNet_Guidance_Adaptation.ipynb): Run the exploratory ResNet50 encoder adaptation with the original ViT, residual guidance, λ=0.30 and a decoder adapted to its native 7×7 bottleneck. This does not isolate guidance from other component changes.
 
 
-- [09 — Publication Figures](notebooks/09_Publication_Figures.ipynb): Generate Figures 2–9 (Figure 1 excluded). Figures 2–4 replot explicit published aggregate summaries; Figures 5–9 require supplied OOF predictions, and Figure 7 also requires the exact cache and attention maps or original weights. See [figure inputs and reproduction scope](docs/FIGURE_REPRODUCTION.md). No training.
+- [09 — Replot Your Training Results](notebooks/09_Publication_Figures.ipynb): Optional regeneration of plots from completed runs. Training notebooks 01–04 and 08 already create a compact overview and PDF/PNG figures automatically. Every score comes from your own run; no preset manuscript values. See [automatic figures and required inputs](docs/FIGURE_REPRODUCTION.md).
 
 Open a notebook in Colab using its public GitHub URL, or download it and use Colab **Upload notebook**. No repository access token is required.
 

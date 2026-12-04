@@ -3,7 +3,7 @@
 Author: Mustafa Mulla
 Date: 4 December 2026
 
-Figures 2–4 use explicitly supplied aggregate summaries. Figures 5, 6, 8,
+Training comparisons are calculated by post_training_figures.py. Figures 5, 6, 8,
 and 9 are calculated from out-of-fold predictions. Figure 7 additionally
 requires the MRI cache and held-out attention maps. No patient data ship
 with this module. See docs/FIGURE_REPRODUCTION.md for input formats.
@@ -93,38 +93,6 @@ def save(fig, output, number):
     for ext in ('pdf', 'png'):
         fig.savefig(output / f'figure_{number}.{ext}', dpi=300, bbox_inches='tight')
     plt.close(fig)
-
-
-def summary_figures(summary, output):
-    # Summary replotting does not claim to reconstruct training or image-wise folds.
-    fig, ax = plt.subplots(figsize=(6.8, 4.9))
-    for i, row in enumerate(summary['figure2']):
-        mean, sd = np.array(row['mean']), np.array(row['sample_sd'])
-        ax.errorbar([0, 1], mean, yerr=sd, marker=['o', 's'][i], capsize=5, linewidth=2, label=row['model'])
-        for j, value in enumerate(mean):
-            ax.annotate(f'{value:.2f}', (j, value), xytext=((-18 if i == 0 else 18), 12),
-                        textcoords='offset points', ha='right' if i == 0 else 'left')
-        ax.text(.5, 89.7 + 3.3*i, f"{row['model']}: −{mean[0]-mean[1]:.2f} pp",
-                ha='center', bbox=dict(facecolor='white', edgecolor='none', alpha=.9))
-    ax.set(xticks=[0, 1], xticklabels=['Image-wise', 'Patient-disjoint'], ylabel='Slice accuracy (%)',
-           xlim=(-.2, 1.2), ylim=(80, 101))
-    ax.legend(frameon=False, loc='lower left'); ax.grid(axis='y', alpha=.2)
-    fig.tight_layout(); save(fig, output, 2)
-    fig, ax = plt.subplots(figsize=(8, 4.8))
-    rows = summary['figure3']; values = [r['patient_accuracy'] for r in rows]
-    bars = ax.bar(range(len(rows)), values)
-    ax.bar_label(bars, fmt='%.2f', padding=4)
-    ax.set(xticks=range(len(rows)), xticklabels=[r['model'] for r in rows],
-           ylabel='Patient-level accuracy (%)', ylim=(70, 95))
-    ax.tick_params(axis='x', labelrotation=15); ax.grid(axis='y', alpha=.2)
-    fig.tight_layout(); save(fig, output, 3)
-    fig, ax = plt.subplots(figsize=(6.8, 4.7))
-    for i, row in enumerate(summary['figure4']):
-        bars = ax.bar(np.arange(3)+(i-.5)*.35, row['sensitivity'], .35, label=row['model'])
-        ax.bar_label(bars, fmt='%.1f', padding=3)
-    ax.set(xticks=range(3), xticklabels=NAMES, ylabel='Slice class sensitivity (%)', ylim=(60, 104))
-    ax.legend(frameon=False, loc='upper left', ncol=2); ax.grid(axis='y', alpha=.2)
-    fig.tight_layout(); save(fig, output, 4)
 
 
 def discrimination(rows, output):
@@ -244,7 +212,10 @@ def examples(rows, args):
             # Optional three-example inference only; no training or model selection.
             import tensorflow as tf
             from original_models import build_model
-            path = args.checkpoints/f'TumorGuided_Concat_Fold_{fold}.weights.h5'
+            if getattr(args,'checkpoint_layout','archive') == 'training':
+                path = args.checkpoints/f'fold{fold}'/'best.weights.h5'
+            else:
+                path = args.checkpoints/f'TumorGuided_Concat_Fold_{fold}.weights.h5'
             if loaded_fold != fold:
                 if model is not None: del model
                 tf.keras.backend.clear_session(); tf.keras.utils.set_random_seed(42)
@@ -285,15 +256,11 @@ def run(args):
     assert not list(args.output.glob('figure_*.pdf')), 'Choose a new/empty output folder.'
     plt.rcParams.update({'font.family':'serif','font.size':10,'axes.spines.top':False,
                          'axes.spines.right':False,'pdf.fonttype':42,'ps.fonttype':42})
-    manifest = {'figures':{},'inputs':{},'scope':'Replot aggregate summaries and/or recompute OOF diagnostics; no training.'}
+    manifest = {'figures':{},'inputs':{},'scope':'Compute OOF diagnostics from supplied prediction records; no preset summary scores.'}
     def record(number, status, detail): manifest['figures'][str(number)] = {'status':status,'detail':detail}
     def track(paths):
         for p in paths: manifest['inputs'][p.name if p.parent == args.archive else str(p)] = sha(p)
-    if args.summary:
-        summary = json.loads(args.summary.read_text()); summary_figures(summary,args.output); track([args.summary])
-        for i in [2,3,4]: record(i,'generated',summary['provenance'])
-    else:
-        for i in [2,3,4]: record(i,'missing','Provide --summary; published and new-run values are never silently mixed.')
+    for i in [2,3,4]: record(i,'not_requested','Use integrated post_training_figures.py for comparisons calculated from your completed folds.')
     predictions = {}
     for key in STEMS:
         rows, paths = load_predictions(args,key)
@@ -322,10 +289,10 @@ def run(args):
         manifest['calibration'] = calibration(predictions,args.output)
         record(9,'generated','233 equally weighted patients; 10 equal-width probability bins, empty bins omitted.')
     else: record(9,'missing','Needs complete TG-CViTNet, VGG16 and direct-fusion OOF predictions.')
-    manifest['complete'] = all(r['status']=='generated' for r in manifest['figures'].values())
+    manifest['complete'] = all(manifest['figures'][str(i)]['status']=='generated' for i in range(5,10))
     (args.output/'figure_manifest.json').write_text(json.dumps(manifest,indent=2))
     for n,r in sorted(manifest['figures'].items(),key=lambda x:int(x[0])): print(f"Figure {n}: {r['status']} — {r['detail']}")
-    if args.require_all and not manifest['complete']: raise RuntimeError('Missing inputs: see figure_manifest.json. No missing figure was fabricated.')
+    if args.require_all and not manifest['complete']: raise RuntimeError('Missing OOF diagnostic inputs: see figure_manifest.json. No figure was fabricated.')
     return manifest
 
 
@@ -334,7 +301,6 @@ if __name__ == '__main__':
     source = parser.add_mutually_exclusive_group()
     source.add_argument('--archive',type=Path,help='Directory of original named OOF CSVs.')
     source.add_argument('--results',type=Path,help='Notebook01 output with model/fold*/result.json; Figures 5/6/9.')
-    parser.add_argument('--summary',type=Path,help='Explicit aggregate inputs for Figures 2–4.')
     parser.add_argument('--data',type=Path,help='Verified MRI cache, used only for Figure 7.')
     parser.add_argument('--attention',type=Path,help='Held-out fold*/attention.npz files.')
     parser.add_argument('--checkpoints',type=Path,help='Original TumorGuided_Concat_Fold_N.weights.h5; optional selected-example inference.')

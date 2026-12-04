@@ -1,7 +1,57 @@
 {
   "date": "2026-12-04",
-  "figure_numbers": [
-    2,
+  "mode": "Integrated post-training plots; no preset published scores",
+  "training_notebooks": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "08"
+  ],
+  "unchanged_training_and_model_sources": [
+    "src/analyze_oof.py",
+    "src/audit_operations.py",
+    "src/efficientnet_models.py",
+    "src/localization_followup.py",
+    "src/metrics.py",
+    "src/model_registry.py",
+    "src/modern_models.py",
+    "src/original_models.py",
+    "src/original_vgg.py",
+    "src/profile_resnet.py",
+    "src/profile_resources.py",
+    "src/resnet_models.py",
+    "src/run_comparison.py",
+    "src/run_efficientnet.py",
+    "src/run_lambda_original.py",
+    "src/run_original_decoder_pair.py",
+    "src/run_resnet_guidance.py",
+    "src/verify_data.py",
+    "src/vit_baseline.py",
+    "src/vendor/swin_backbone.py",
+    "src/vendor/swin_layers.py",
+    "src/vendor/__init__.py"
+  ],
+  "all_notebook_embedded_sources_match": true,
+  "no_notebook_outputs_committed": true,
+  "training_or_gpu_fits_repeated": false,
+  "original_run_adapter_fixture": "Real archived OOF probabilities converted to current result.json format; not a new experiment",
+  "additional_schema_fixtures": [
+    "baselines",
+    "lambda",
+    "decoder",
+    "resnet"
+  ],
+  "inference_guard_fixture": [
+    "Known Dice from deterministic synthetic maps",
+    "Reject changed checkpoint hash",
+    "Reject changed probabilities or class calls"
+  ],
+  "figure2": "Requires actual image-wise folds; no fixed fallback",
+  "figure3": "Only trained models included",
+  "user_result_changes_change_plot_values": true,
+  "empty_correctness_groups_reported_without_fabrication": true,
+  "complete_original_fixture_figures": [
     3,
     4,
     5,
@@ -10,59 +60,6 @@
     8,
     9
   ],
-  "all_eight_generated": true,
-  "figure1_excluded": true,
-  "figure2_to_4": "Explicit accepted-manuscript aggregate replot; not independent training reproduction.",
-  "figure5_to_9": "Recomputed from original OOF predictions and held-out maps with exact cache.",
-  "training_repeated": false,
-  "visual_previews_checked": true,
-  "rejection_checks": [
-    "partial OOF",
-    "duplicate slice",
-    "patient overlap across test folds"
-  ],
-  "notebook01_result_adapter_checked": true,
-  "numerical_checks": {
-    "confusion_matrix": [
-      [
-        561,
-        73,
-        74
-      ],
-      [
-        56,
-        1342,
-        28
-      ],
-      [
-        24,
-        20,
-        886
-      ]
-    ],
-    "class_auc": {
-      "Meningioma": 0.9668420812830326,
-      "Glioma": 0.9862050836805395,
-      "Pituitary": 0.9864684423214519
-    },
-    "figure8": {
-      "correct_n": 211,
-      "incorrect_n": 22,
-      "correct_mean": 0.5910736656531944,
-      "incorrect_mean": 0.4094641288584938,
-      "observed_difference": 0.1816095367947006,
-      "bootstrap_mean": 0.18020713453082227,
-      "bootstrap_ci": [
-        0.04292066765726249,
-        0.3165223261181881
-      ],
-      "bootstrap_samples": 10000,
-      "bootstrap_seed": 2029
-    }
-  },
-  "source_sha256": {
-    "publication_figures.py": "94e62d8ce521948fa382cace3683c9e55044455d10f6d8f06880b466b1d443da",
-    "published_figure_summaries.json": "58b534a6ace2c6ec237c0686d409128577a5f812332b508cc625d8385a013462",
-    "figure_cache_hashes.json": "f59fd7395112dbddf7b379380e129d9a8121ae17ea8e9f699ce72469868adb38"
-  }
+  "figure2_no_imagewise_results_no_fallback": true,
+  "compact_overview_visually_checked": true
 }
