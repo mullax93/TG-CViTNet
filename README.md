@@ -4,6 +4,7 @@
 **Author:** Mustafa Mulla  
 **Prepared:** 18 November 2026  
 **Public release:** 4 December 2026  
+**Last Update:** 4 December 2026  
 **Repository status:** public code release following manuscript acceptance.
 
 
@@ -16,6 +17,16 @@ Mustafa Mulla. *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network
 
 - **DOI:** [10.1088/1873-4030/aec885](https://doi.org/10.1088/1873-4030/aec885)
 - **Publisher page:** [Read the article on IOPscience](https://iopscience.iop.org/article/10.1088/1873-4030/aec885)
+
+## Start here — one Colab notebook
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mullax93/TG-CViTNet/blob/main/TG_CViTNet_All_in_One.ipynb)
+
+Open **[TG_CViTNet_All_in_One.ipynb](TG_CViTNet_All_in_One.ipynb)**, choose the experiments in the first settings cell, select a Python 3.12 GPU runtime, and use **Runtime → Run all**. The notebook loads the reviewed implementation, downloads/prepares/verifies the official Figshare data if needed, trains the selected models, and produces figures plus CSV/LaTeX tables from your own results. Connect your own Google Drive when prompted so data, checkpoints and reports persist.
+
+The default is the original six-model ablation experiment (30 fits). Disable historical ablations for the four-model core (20 fits). Lambda sensitivity, decoder control, contemporary baselines, ResNet guidance and resource profiling are optional checkboxes. Every training experiment together requires 95 fits; do not select all unless you intend to run them. **Reports only**, **Development smoke**, and **Verify data only** modes are also available.
+
+The main notebook has 14 cells, with shared setup/orchestration code collapsed for readability. It downloads an immutable, checksum-verified source revision; it does not follow unreviewed changes to the repository's default branch. [Workflow and output guide](docs/MASTER_NOTEBOOK_GUIDE.md). Separate notebooks below remain optional for focused experiments.
 
 ## Where the experiments were run
 
@@ -37,7 +48,7 @@ The recorded A100 runs used **Python 3.12.3, TensorFlow 2.20.0 and Keras 3.13.2*
 Colab GPU availability varies. Keep every model in a resource-comparison run on the same GPU/runtime; A100 timings and L4 timings should not be combined into one hardware ranking. A fixed seed and frozen patient splits do not guarantee bitwise-identical outputs across GPU types or software versions.
 
 
-## Notebook guide
+## Optional separate notebooks
 
 
 Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Missing data are downloaded/prepared automatically in Cell5. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.

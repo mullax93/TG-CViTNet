@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-04",
+  "cells": 14,
+  "pinned_implementation": "dda2ca39cd1e89da4f24a586905007c87207dda6",
+  "source_files_verified": 35,
+  "original_runtime_split_bytes_preserved": true,
+  "altered_source_rejected": true,
+  "plan_configurations_checked": 1024,
+  "default_fits": 30,
+  "core_fits": 20,
+  "all_training_fits": 95,
+  "smoke_fits_all": 19,
+  "own_model_and_imagewise_forwarding_checked": true,
+  "stop_on_failure_and_durable_stage_status_checked": true,
+  "all_cells_syntax_valid": true,
+  "no_saved_outputs": true,
+  "full_gpu_training_executed": false,
+  "validation_scope": "Source download/integrity, experiment dispatch and state handling. Existing validated training/data/report implementations reused unchanged."
+}

@@ -1,5 +1,15 @@
 [
   {
+    "number": "master",
+    "name": "TG_CViTNet_All_in_One",
+    "file": "../TG_CViTNet_All_in_One.ipynb",
+    "purpose": "Recommended starting point: choose experiments and run data download/preparation, training, figures and tables in one Colab notebook.",
+    "cells": 14,
+    "automatic_official_data_download": true,
+    "automatic_post_training_figures": true,
+    "automatic_tables": true
+  },
+  {
     "number": "00",
     "name": "Verify_Data_and_Patient_Splits",
     "file": "00_Verify_Data_and_Patient_Splits.ipynb",
