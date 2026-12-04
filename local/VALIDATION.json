@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-04",
+  "plan_combinations_checked": 1260,
+  "all_fit_count": 95,
+  "spaces_in_paths_checked": true,
+  "no_colab_or_drive_dependency": true,
+  "source_snapshot_reuse_and_tamper_rejection_checked": true,
+  "original_runtime_split_bytes_preserved": true,
+  "local_subprocess_logging_checked": true,
+  "failed_stage_stops_following_stages": true,
+  "automatic_download_and_existing_raw_dispatch_checked": true,
+  "full_gpu_training_executed": false,
+  "actual_local_raw_to_cache_subprocess_path_passed": true,
+  "all_original_cache_hashes_verified": true,
+  "actual_data_patient_split_validation": {
+    "valid": true,
+    "total_slices": 3064,
+    "total_patients": 233,
+    "classes": [
+      "Meningioma",
+      "Glioma",
+      "Pituitary"
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "seed": 42,
+        "slices": [
+          1944,
+          475,
+          645
+        ],
+        "patients": [
+          148,
+          38,
+          47
+        ]
+      },
+      {
+        "fold": 2,
+        "seed": 43,
+        "slices": [
+          2086,
+          442,
+          536
+        ],
+        "patients": [
+          148,
+          38,
+          47
+        ]
+      },
+      {
+        "fold": 3,
+        "seed": 44,
+        "slices": [
+          1919,
+          543,
+          602
+        ],
+        "patients": [
+          150,
+          37,
+          46
+        ]
+      },
+      {
+        "fold": 4,
+        "seed": 45,
+        "slices": [
+          1898,
+          481,
+          685
+        ],
+        "patients": [
+          150,
+          37,
+          46
+        ]
+      },
+      {
+        "fold": 5,
+        "seed": 46,
+        "slices": [
+          1969,
+          499,
+          596
+        ],
+        "patients": [
+          148,
+          38,
+          47
+        ]
+      }
+    ]
+  },
+  "actual_reports_only_launcher_passed": true,
+  "report_fixture_scope": "Original archived OOF probabilities converted to the current result interface; not new training."
+}

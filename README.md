@@ -24,6 +24,16 @@ The `notebooks/` folder contains only two files:
 
 No separate experiment notebooks need to be run first. The main notebook already generates the reports; `Publication_Figures` is useful for later replotting. Shared implementations remain readable under `src/`. Earlier separate notebooks remain in Git history.
 
+## Run on your own computer
+
+Use **[local/run.py](local/run.py)** instead of Colab. It can automatically download the same Figshare data and stores downloads, cache, checkpoints, figures and tables under a local disk folder selected with `--workspace`. No Google Drive mounting or notebook is required.
+
+```bash
+python local/run.py --workspace /path/to/local_runs --experiments original
+```
+
+See **[local installation and usage](local/README.md)** for Python 3.12 setup, Windows paths, CPU data/reporting, Linux/WSL2 GPU training and own-model comparison. Full GPU training with TensorFlow2.20 on Windows uses WSL2, not native Windows CUDA. The local launcher uses the same shared `src/` training/report code as Colab.
+
 ## Choose experiments
 
 The default runs the six original architectures, including two historical cross-attention ablations (**30 fits**). Disable `INCLUDE_HISTORICAL_ABLATIONS` for the four-model core (**20 fits**).
