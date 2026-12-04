@@ -19,6 +19,7 @@ from metrics import aggregate, scores, NAMES
 
 TITLES = {'vgg16_original':'VGG-16','vit_original':'ViT-only',
           'direct_fusion':'CNN + ViT','tgcvit_original':'TG-CViTNet',
+          'cross_attention':'CNN + ViT + Cross-Att.', 'guided_cross_attention':'Tumor guidance + Cross-Att.',
           'resnet50':'ResNet50','efficientnet_b0':'EfficientNet-B0',
           'convnext_tiny':'ConvNeXt-Tiny','vit_b16':'ViT-B/16',
           'swin_tiny':'Swin-Tiny','mobilevit_xxs':'MobileViT-XXS',
@@ -49,6 +50,7 @@ def load_runs(args):
             assert all(r['selection_sha256']==pf.sha(root/'lambda_selection.json') for r in records)
             assert all(r['identity']==selection['identity'] for r in records)
         assert all('smoke' not in r.get('scope','').lower() for r in records)
+        prediction_rows(records)
         runs[name] = records; paths.extend(files)
     assert len({r['identity'] for records in runs.values() for r in records}) == 1, 'Models use different run identities.'
     return runs, paths
@@ -132,6 +134,7 @@ def infer_localization(records, args, output):
     """Post-training inference only; reuse best checkpoints, never refit."""
     import tensorflow as tf
     from original_models import build_model
+    from spatial_metrics import spatial_metrics,THRESHOLDS
     hashes = json.loads(Path(__file__).with_name('figure_cache_hashes.json').read_text())
     for name,expected in hashes.items(): assert pf.sha(args.data/name)==expected, f'Cache mismatch: {name}'
     images = np.load(args.data/'images.npy',mmap_mode='r'); masks = np.load(args.data/'masks.npy',mmap_mode='r')
@@ -142,7 +145,7 @@ def infer_localization(records, args, output):
         paths.append(checkpoint)
         tf.keras.backend.clear_session(); tf.keras.utils.set_random_seed(42)
         tf.keras.mixed_precision.set_global_policy('float32'); model = build_model('guided'); model.load_weights(checkpoint)
-        d = r['slice_predictions']; indices = np.array(d['dataset_index'],int); dice = []
+        d = r['slice_predictions']; indices = np.array(d['dataset_index'],int); dice = []; iou = []; spatial = []; local = []
         for start in range(0,len(indices),8):
             idx = indices[start:start+8]; out = model(images[idx,...,None].astype(np.float32)/255,training=False)
             probs = out['classification'].numpy(); reference = np.asarray(d['probabilities'][start:start+len(idx)])
@@ -153,9 +156,19 @@ def infer_localization(records, args, output):
             assert np.isfinite(attention).all() and attention.min()>=0 and attention.max()<=1
             binary = attention>=.5; gt = masks[idx]>0; overlap = (binary & gt).sum((1,2))
             dice.extend(((2*overlap+1e-12)/(binary.sum((1,2))+gt.sum((1,2))+1e-12)).tolist())
+            iou.extend(((overlap+1e-12)/((binary|gt).sum((1,2))+1e-12)).tolist())
+            for j,index in enumerate(idx):
+                for threshold in THRESHOLDS:
+                    values = spatial_metrics(gt[j],attention[j]>=threshold)
+                    item = dict(dataset_index=int(index),patient_id=str(d['patient_id'][start+j]),
+                                label=int(d['truth'][start+j]),fold=r['fold'],threshold=threshold,
+                                reference_area=int(gt[j].sum()),**values)
+                    spatial.append(item)
+                    if threshold==.5:local.append(item)
         # Sidecar only: leave training result.json and its resume identity intact.
-        (output/f"fold{r['fold']}_localization.json").write_text(json.dumps({'dice':dice,'checkpoint_sha256':pf.sha(checkpoint)}))
-        r['slice_predictions']['dice'] = dice
+        (output/f"fold{r['fold']}_localization.json").write_text(json.dumps({'dice':dice,'iou':iou,'rows':spatial,'checkpoint_sha256':pf.sha(checkpoint)}))
+        r['slice_predictions']['dice'] = dice; r['slice_predictions']['iou'] = iou
+        r['localization_slices'] = local; r['spatial_rows'] = spatial
         del model
     tf.keras.backend.clear_session()
     return paths
@@ -175,8 +188,35 @@ def overview(output):
 
 def run(args):
     runs,paths = load_runs(args)
+    # Contemporary baseline reports also include completed original anchors
+    # from the same cache and held-out partitions when they are available.
+    reference = args.results.parent/'original_models'
+    if args.kind=='baselines' and (reference/'protocol.json').is_file():
+        own = json.loads((args.results/'protocol.json').read_text());ref = json.loads((reference/'protocol.json').read_text())
+        for key in ['data_sha256','splits_sha256']:
+            assert own[key]==ref[key],f'Original anchors differ in {key}'
+        for name in ['tgcvit_original','vgg16_original']:
+            files = sorted((reference/name).glob('fold*/result.json'))
+            if len(files)!=5:continue
+            records = [json.loads(p.read_text()) for p in files];prediction_rows(records)
+            assert sorted(r['fold'] for r in records)==[1,2,3,4,5]
+            assert len({r['identity'] for r in records})==1
+            runs[name]=records;paths.extend(files)
+        paths.append(reference/'protocol.json')
+    if getattr(args,'candidate',None):
+        from post_training_tables import load_candidate
+        name,records,extra = load_candidate(args.results,args.candidate,args.candidate_name)
+        assert name not in runs,'Candidate name already exists.'
+        prediction_rows(records)
+        # Match held-out patients, labels, indices and fold assignment, not only scores.
+        reference = next(iter(runs.values()))
+        def alignment(records):
+            return {int(i):(str(pid),int(y),r['fold']) for r in records for i,pid,y in zip(
+                r['slice_predictions']['dataset_index'],r['slice_predictions']['patient_id'],r['slice_predictions']['truth'])}
+        assert alignment(reference)==alignment(records),'Candidate OOF partitions/labels differ.'
+        runs[name]=records;paths.extend(extra)
     # Hashes select a separate plot folder if any input or plot code changes.
-    sources = [Path(__file__),Path(pf.__file__),Path(__file__).with_name('metrics.py')]
+    sources = [Path(__file__),Path(pf.__file__),*[Path(__file__).with_name(n) for n in ['metrics.py','post_training_tables.py','spatial_metrics.py']]]
     paths += [args.results/'protocol.json',*sources]
     if args.imagewise: paths.append(args.imagewise)
     if args.attention:
@@ -227,6 +267,8 @@ def run(args):
         manifest['selected_lambda'] = selection['selected_lambda']
         manifest['selection_rule'] = 'Existing validation-only selection; never changed using the plots.'
     overview(output)
+    from post_training_tables import export_tables
+    manifest['tables'] = export_tables(args,runs,output,manifest)
     manifest['output'] = str(output)
     (output/'figure_manifest.json').write_text(json.dumps(manifest,indent=2))
     (args.results/'LATEST_FIGURES.json').write_text(json.dumps({'output':str(output),'manifest':str(output/'figure_manifest.json')},indent=2))
@@ -242,4 +284,6 @@ if __name__ == '__main__':
     p.add_argument('--data',type=Path)
     p.add_argument('--attention',type=Path,help='Optional held-out maps from this same training run.')
     p.add_argument('--imagewise',type=Path,help='Optional actual image-wise fold CSV: model,fold,accuracy (0–1).')
+    p.add_argument('--candidate',type=Path,help='Optional own-model folder with protocol.json and five fold result.json files.')
+    p.add_argument('--candidate-name',default='custom_model')
     run(p.parse_args())

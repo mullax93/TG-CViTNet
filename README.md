@@ -40,11 +40,11 @@ Colab GPU availability varies. Keep every model in a resource-comparison run on 
 ## Notebook guide
 
 
-Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
+Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, and run its numbered setup/source/validation cells. Each notebook is self-contained: readable source cells recreate the same support modules as `src/`, so no GitHub token is required inside Colab. Review the Drive paths in Cell4. Missing data are downloaded/prepared automatically in Cell5. Set `RUN_FULL_EXPERIMENT=True` only when ready to run the named experiment. The optional development smoke check uses one epoch on six development images; it is not a manuscript result.
 
 
 - [00 — Verify Data and Patient Splits](notebooks/00_Verify_Data_and_Patient_Splits.ipynb): Verify the prepared MRI cache, class mapping and all patient-disjoint partitions. No training.
-- [01 — Original Models Patient Disjoint](notebooks/01_Original_Models_Patient_Disjoint.ipynb): Train the original VGG16, standalone small ViT, direct CNN–ViT fusion and TG-CViTNet. The small original ViT is distinct from contemporary ViT-B/16.
+- [01 — Original Models Patient Disjoint](notebooks/01_Original_Models_Patient_Disjoint.ipynb): Train the four core models and, by default, both historical cross-attention ablations (six models / 30 fits). Disable INCLUDE_HISTORICAL_ABLATIONS for the four-model / 20-fit core. Figures and CSV/LaTeX tables are generated automatically.
 - [02 — Lambda Sensitivity](notebooks/02_Lambda_Sensitivity.ipynb): Evaluate λ=0, 0.10, 0.30 and 0.50 (20 fits). Lock the choice using mean validation patient macro F1 before the test evaluations. At λ=0 the decoder and modulation remain.
 - [03 — Matched Decoder Control](notebooks/03_Matched_Decoder_Control.ipynb): Compare residual guidance with the same decoder without modulation (10 fits). Shared initial tensors are matched within each fold; λ=0.30 is fixed.
 - [04 — Contemporary Baselines](notebooks/04_Contemporary_Baselines.ipynb): Train ResNet50, EfficientNet-B0, ConvNeXt-Tiny, ViT-B/16, Swin-Tiny and MobileViT-XXS on the same frozen partitions (30 fits).
@@ -59,10 +59,16 @@ Download a notebook, open it in Google Colab, select a Python 3.12 GPU runtime, 
 Open a notebook in Colab using its public GitHub URL, or download it and use Colab **Upload notebook**. No repository access token is required.
 
 
+## Automatic tables and your own model
+
+Training notebooks generate compact previews, full-precision CSVs, LaTeX snippets and a combined report from the user's own completed folds. Notebooks05–07 also export their calibration, localization and resource tables. Set CUSTOM_RESULT_DIR in Notebook01, Notebook04 or Notebook09 to compare your model after data/split and held-out prediction checks. See [the complete result/table guide and candidate format](docs/RESULT_REPRODUCTION.md).
+
+No paper result values are used as fallback inputs. Table2 needs a separate image-wise experiment; Table7 is a cited literature comparison, not a training output. Full training is not guaranteed to reproduce historical decimals across hardware/software.
+
 ## Data input and frozen splits
 
 
-These notebooks expect the original preprocessed cache: `images.npy`, `masks.npy`, `labels.npy`, `patient_ids.npy`, and `metadata.csv`. It validates the exact cached file hashes before using the frozen numeric indices in `src/original_protocol_splits.json`. Images and masks are uint8 arrays of shape `(3064,224,224)`; masks are binary, labels are 1/2/3 (meningioma/glioma/pituitary), and patient identifiers define the grouping unit. Classification uses labels converted to 0/1/2. Use the same slice ordering; a newly prepared or reordered cache must not be combined with these indices. Raw-MAT-to-cache conversion is not included in this release.
+The data notebooks automatically download the original [public Figshare files](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427/8) if the verified cache is absent. Downloads resume and are checksum-checked; the original numeric MAT order, MRI/mask processing and all five cache SHA256 values are validated before training. No Figshare API key or Kaggle account is required. The resulting cache is: `images.npy`, `masks.npy`, `labels.npy`, `patient_ids.npy`, and `metadata.csv`. It validates the exact cached file hashes before using the frozen numeric indices in `src/original_protocol_splits.json`. Images and masks are uint8 arrays of shape `(3064,224,224)`; masks are binary, labels are 1/2/3 (meningioma/glioma/pituitary), and patient identifiers define the grouping unit. Classification uses labels converted to 0/1/2. Use the same slice ordering; a newly prepared or reordered cache must not be combined with these indices. Raw-MAT-to-cache conversion is supplied in `src/prepare_figshare_cache.py`; keep NumPy 2.0.2, h5py 3.14.0 and OpenCV 4.11.0.86. Later OpenCV interpolation versions can change border-pixel rounding and fail the exact cache check.
 
 
 MRI data originate from the public Cheng/Figshare brain-tumor dataset (DOI `10.6084/m9.figshare.1512427`). Dataset access and license terms remain with its provider. No MRI data, masks, patient identifiers, prediction CSVs, trained weights, private Drive links, manuscript files or conversation exports are committed here. Notebook06 needs privately supplied original weights/OOF CSV in addition to the cache.

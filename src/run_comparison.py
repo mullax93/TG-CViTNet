@@ -143,7 +143,7 @@ def train_fold(name,fold,data,target,identity,smoke=False):
     tf.keras.backend.clear_session();gc.collect()
     tf.keras.utils.set_random_seed(42)
     aug=augmentation()
-    guided=name=='tgcvit_original'
+    guided=name in ('tgcvit_original','guided_cross_attention')
     # Match original order: construct datasets before resetting model seed.
     training=dataset(data,train,aug,guided=guided,training=True)
     valid=dataset(data,val,aug,guided=guided,training=False)

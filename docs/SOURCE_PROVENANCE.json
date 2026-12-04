@@ -27,7 +27,11 @@
     "Make historical prediction comparisons optional",
     "Add standalone documented notebook cells and data validation",
     "Compact numeric split storage; every decoded index/order and original runtime JSON SHA256 verified unchanged",
-    "Automatic post-training plots from user run outputs; training/model implementations unchanged; remove preset figure-score inputs"
+    "Automatic post-training plots from user run outputs; training/model implementations unchanged; remove preset figure-score inputs",
+    "Add automatic own-run CSV/LaTeX/Markdown reports and same-data/split custom-model comparison",
+    "Restore two historical cross-attention architecture builders from original code archive; optional six-model ablations",
+    "Expand only new-model dispatch/mask-target routing; existing core model factories and training settings preserved",
+    "Add resumable official Figshare download and raw-MAT cache builder; all five original hashes verified on Windows and Linux with pinned OpenCV4.11"
   ],
   "training_policy": "Original frozen five patient-disjoint folds; one fit per fold, seeds42-46; not repeated seeds within a fold.",
   "historical_reproduction": "New fits do not guarantee bitwise equality to historical checkpoints or reported archived metrics."

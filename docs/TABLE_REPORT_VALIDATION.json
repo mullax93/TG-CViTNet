@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-04",
+  "training_notebook_automatic_report_hooks": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "08"
+  ],
+  "analysis_notebook_automatic_table_hooks": [
+    "05",
+    "06",
+    "07"
+  ],
+  "no_preset_result_inputs": true,
+  "full_gpu_experiments_repeated": false,
+  "original_rounded_statistical_regression_checks_passed": true,
+  "patient_localization_and_area_strata_match_original_archive": true,
+  "all_report_schemas_checked": [
+    "original",
+    "lambda",
+    "decoder",
+    "baselines",
+    "resnet"
+  ],
+  "custom_model_adapter_end_to_end_checked": true,
+  "different_candidate_split_rejected": true,
+  "identical_candidate_paired_differences_zero": true,
+  "spatial_inference_guard_checked": [
+    "Dice",
+    "IoU",
+    "five thresholds",
+    "penalized empty boundary",
+    "checkpoint and probability identities"
+  ],
+  "latex_representative_tables_compiled_and_visually_checked": 6,
+  "all_notebook_embedded_sources_match": true,
+  "historical_architecture_compatibility_checks": {
+    "cross_attention": {
+      "parameters": 18798531,
+      "forward_pass": true,
+      "finite_development_minibatch_loss": true
+    },
+    "guided_cross_attention": {
+      "parameters": 22110948,
+      "forward_pass": true,
+      "finite_development_minibatch_loss": true
+    }
+  },
+  "limitations": [
+    "Historical training scores are not guaranteed bitwise across environments.",
+    "Image-wise table requires separate image-wise fold outputs.",
+    "Literature table is not computed by training.",
+    "Resource timings require their own same-GPU profiling notebook.",
+    "No project-wide reuse license has been selected."
+  ],
+  "source_sha256": {
+    "post_training_tables.py": "21918e9d5ed90e799ab06898fe4a60a0c72aba49b12bdbaf377658d773fe7f39",
+    "post_training_figures.py": "63cdeb71baacb34ae764f02a5b9ebfc6f89333c8b17fc4d0b451c95ba047f158",
+    "spatial_metrics.py": "8c4b1e56dd4fa9ba29763875c8b067b0b65066f92c83f34bba4971872371e0f4",
+    "historical_ablation_models.py": "6e5f16ffc357ee9f4bca01f47c639e3ab453530afa576b1c4cf930db5246c77b",
+    "model_registry.py": "ceeffe1361c5d64942bee5c3bd16b978e4b4dfd3f7f91ba2671d2307eeeb220f",
+    "run_comparison.py": "6a6d9bed39f6f9fc52c8935bc8774e5e5713c9d6cd591a1f29c3cd2c17801e10"
+  },
+  "automatic_official_data_preparation": {
+    "Windows": {
+      "all_five_original_cache_hashes_match": true,
+      "slices": 3064,
+      "patients": 233
+    },
+    "Linux": {
+      "all_five_original_cache_hashes_match": true,
+      "slices": 3064,
+      "patients": 233
+    }
+  }
+}

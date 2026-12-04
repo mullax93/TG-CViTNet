@@ -22,7 +22,7 @@ The plotter rejects incomplete folds, development-smoke results, inconsistent ex
 | 04 Contemporary Baselines | Four-panel classification comparison of the baselines actually trained in that run |
 | 08 ResNet Guidance Adaptation | Four-panel patient/slice accuracy and F1 summary of the completed adaptation |
 
-Figure 1 is intentionally excluded. Figure 3 contains only architectures actually trained in the supplied run. The standard Notebook01 trains four models; the two historical cross-attention screening architectures are not invented or filled with old scores. Figure styles follow the article, while axes and bar counts accommodate the user's results. Exact publisher typography or identical image bytes are not guaranteed.
+Figure 1 is intentionally excluded. Figure 3 contains only architectures actually trained in the supplied run. Notebook01 can train all six original ablations; INCLUDE_HISTORICAL_ABLATIONS=False limits the experiment to the four-model core. No architecture is filled with old scores. Figure styles follow the article, while axes and bar counts accommodate the user's results. Exact publisher typography or identical image bytes are not guaranteed.
 
 **Figure 2 cannot be calculated from patient-disjoint training alone.** If actual image-wise training results are available, supply `--imagewise path/to/imagewise_fold_metrics.csv` when calling the plotting module (or use the optional Notebook09 field). This CSV must contain `model,fold,accuracy`, with five actual fold rows for each of `vgg16_original` and `tgcvit_original`; accuracy is a fraction in [0,1]. These are machine-exported fold metrics, not a manually entered paper mean/SD. The plotter calculates both mean and sample SD. Without this input Figure 2 is explicitly marked unavailable; no published values are substituted.
 
@@ -51,3 +51,7 @@ The public repository contains code and data hashes, not MRI arrays, patient rec
 ## Validation scope
 
 Integration is checked with real archived probabilities converted to the current training-result schema as test fixtures, plus invalid-input checks. Those fixtures are explicitly test adapters, not new training results, and are not uploaded. The shared inference aggregation is also checked with a deterministic model fixture. Full GPU training is not rerun merely to add plotting. Training source files are checked against the preceding release to ensure that this change adds postprocessing only.
+
+## Automatic tables
+
+The same post-training step now also exports CSV, LaTeX and Markdown tables. See [result and own-model comparison guide](RESULT_REPRODUCTION.md). Original-model localization inference also computes IoU, mask area, all five attention thresholds and failure-inclusive boundary distances. This adds postprocessing time but no training.

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "official_source": "https://api.figshare.com/v2/articles/1512427",
+  "doi": "10.6084/m9.figshare.1512427.v8",
+  "automatic_download": true,
+  "no_api_key_required": true,
+  "https_download_resume_and_checksum_reuse_checked": true,
+  "preprocessing_pins": {
+    "numpy": "2.0.2",
+    "opencv-python-headless": "4.11.0.86",
+    "h5py": "3.14.0"
+  },
+  "original_cache_reconstruction": {
+    "Windows": {
+      "all_five_original_cache_hashes_match": true,
+      "slices": 3064,
+      "patients": 233
+    },
+    "Linux": {
+      "all_five_original_cache_hashes_match": true,
+      "slices": 3064,
+      "patients": 233
+    }
+  },
+  "verified_cache_staging_reuse_checked": true,
+  "later_opencv_4_12_rejected_due_to_nine_border_pixel_differences": true,
+  "data_files_uploaded_to_github": false
+}
