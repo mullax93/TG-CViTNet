@@ -76,3 +76,5 @@ Fixed seeds and partitions do not guarantee identical historical decimal scores 
 No MRI arrays, masks, patient-level prediction records, weights, private Drive links, manuscript files or conversation exports are committed. See [NOTICE.md](NOTICE.md) for project/third-party licensing information.
 
 Colab setup automatically creates an isolated Python 3.12 environment when the notebook kernel uses a different Python version. The kernel itself is not replaced; training dependencies and experiment subprocesses use the verified Python 3.12 environment. Reopen the current notebook from GitHub if an older copy stops at a kernel-version assertion.
+
+Colab setup uses the non-interactive `Agg` backend in training/report subprocesses, avoiding inheritance of the notebook kernel's inline backend. On an NVIDIA runtime, it installs TensorFlow 2.20.0 CUDA dependencies into the isolated Python 3.12 environment. Full training stops before data download when no NVIDIA runtime is connected; TensorFlow import errors are printed in full.
