@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-04",
+  "figure_numbers": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "all_eight_generated": true,
+  "figure1_excluded": true,
+  "figure2_to_4": "Explicit accepted-manuscript aggregate replot; not independent training reproduction.",
+  "figure5_to_9": "Recomputed from original OOF predictions and held-out maps with exact cache.",
+  "training_repeated": false,
+  "visual_previews_checked": true,
+  "rejection_checks": [
+    "partial OOF",
+    "duplicate slice",
+    "patient overlap across test folds"
+  ],
+  "notebook01_result_adapter_checked": true,
+  "numerical_checks": {
+    "confusion_matrix": [
+      [
+        561,
+        73,
+        74
+      ],
+      [
+        56,
+        1342,
+        28
+      ],
+      [
+        24,
+        20,
+        886
+      ]
+    ],
+    "class_auc": {
+      "Meningioma": 0.9668420812830326,
+      "Glioma": 0.9862050836805395,
+      "Pituitary": 0.9864684423214519
+    },
+    "figure8": {
+      "correct_n": 211,
+      "incorrect_n": 22,
+      "correct_mean": 0.5910736656531944,
+      "incorrect_mean": 0.4094641288584938,
+      "observed_difference": 0.1816095367947006,
+      "bootstrap_mean": 0.18020713453082227,
+      "bootstrap_ci": [
+        0.04292066765726249,
+        0.3165223261181881
+      ],
+      "bootstrap_samples": 10000,
+      "bootstrap_seed": 2029
+    }
+  },
+  "source_sha256": {
+    "publication_figures.py": "94e62d8ce521948fa382cace3683c9e55044455d10f6d8f06880b466b1d443da",
+    "published_figure_summaries.json": "58b534a6ace2c6ec237c0686d409128577a5f812332b508cc625d8385a013462",
+    "figure_cache_hashes.json": "f59fd7395112dbddf7b379380e129d9a8121ae17ea8e9f699ce72469868adb38"
+  }
+}
