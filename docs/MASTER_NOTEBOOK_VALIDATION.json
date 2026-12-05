@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "cells": 14,
-  "pinned_implementation": "dda2ca39cd1e89da4f24a586905007c87207dda6",
+  "pinned_implementation": "4e3d8c7347f5c4f15fd666ac12b8c209843cffbd",
   "source_files_verified": 35,
   "original_runtime_split_bytes_preserved": true,
   "altered_source_rejected": true,
@@ -15,14 +15,5 @@
   "all_cells_syntax_valid": true,
   "no_saved_outputs": true,
   "full_gpu_training_executed": false,
-  "validation_scope": "Source download/integrity, experiment dispatch and state handling. Existing validated training/data/report implementations reused unchanged.",
-  "kernel_version_bootstrap": {
-    "date": "2026-12-04",
-    "strict_kernel_python312_assertion_removed": true,
-    "isolated_training_python": "3.12",
-    "newer_kernel_dispatch_and_existing_env_reuse_checked": true,
-    "actual_linux_kernel": "3.14.4",
-    "actual_created_training_python": "3.12.16",
-    "integration_scope": "Actual interpreter/venv creation via predownloaded official uv binary; package installer invocation checked separately; not a full live Colab run."
-  }
+  "validation_scope": "Source whitelist integrity, 1024 dispatch configurations and failure-state handling. Preprocessing guards and full-cohort hash reconstruction verified separately on Windows and Linux; training/report implementations unchanged. No full model training performed."
 }

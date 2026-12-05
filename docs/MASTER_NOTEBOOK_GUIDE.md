@@ -52,3 +52,5 @@ The notebooks folder contains only the main workflow and optional Publication_Fi
 Colab setup automatically creates an isolated Python 3.12 environment when the notebook kernel uses a different Python version. The kernel itself is not replaced; training dependencies and experiment subprocesses use the verified Python 3.12 environment. Reopen the current notebook from GitHub if an older copy stops at a kernel-version assertion.
 
 Colab setup uses the non-interactive `Agg` backend in training/report subprocesses, avoiding inheritance of the notebook kernel's inline backend. On an NVIDIA runtime, it installs TensorFlow 2.20.0 CUDA dependencies into the isolated Python 3.12 environment. Full training stops before data download when no NVIDIA runtime is connected; TensorFlow import errors are printed in full.
+
+Before a data-dependent stage, Cell 3 checks the pinned preprocessing versions and a deterministic cubic-resize fixture. Preparation restores the frozen IPP settings; cache hashes remain mandatory. See [preprocessing recovery](PREPROCESSING_TROUBLESHOOTING.md). Setup streams pip output explicitly so progress remains visible in Colab.
