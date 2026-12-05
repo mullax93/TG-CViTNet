@@ -2,7 +2,7 @@
 
 **Author:** Mustafa Mulla  
 **Public release:** 4 December 2026  
-**Last Update:** 4 December 2026
+**Last Update:** 5 December 2026
 
 Source code for *TG-CViTNet: A Tumor-Guided CNN-Vision Transformer Fusion Network for Patient-Disjoint Brain Tumor MRI Classification*, Medical Engineering & Physics (2026).
 
@@ -78,3 +78,5 @@ No MRI arrays, masks, patient-level prediction records, weights, private Drive l
 Colab setup automatically creates an isolated Python 3.12 environment when the notebook kernel uses a different Python version. The kernel itself is not replaced; training dependencies and experiment subprocesses use the verified Python 3.12 environment. Reopen the current notebook from GitHub if an older copy stops at a kernel-version assertion.
 
 Colab setup uses the non-interactive `Agg` backend in training/report subprocesses, avoiding inheritance of the notebook kernel's inline backend. On an NVIDIA runtime, it installs TensorFlow 2.20.0 CUDA dependencies into the isolated Python 3.12 environment. Full training stops before data download when no NVIDIA runtime is connected; TensorFlow import errors are printed in full.
+
+Exact data preparation also checks the loaded package versions and cubic-resize backend before downloading. It restores the verified OpenCV IPP settings and saves detailed diagnostics on a cache mismatch. See [preprocessing diagnosis and recovery](docs/PREPROCESSING_TROUBLESHOOTING.md).

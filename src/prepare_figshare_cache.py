@@ -11,6 +11,9 @@ import csv
 import hashlib
 import io
 import json
+import os
+import platform
+import sys
 from pathlib import Path
 import zipfile
 import cv2
@@ -19,6 +22,48 @@ import numpy as np
 from verify_data import verify
 
 NAMES = ['Meningioma','Glioma','Pituitary']
+
+
+# Fixture contains procedural pixels only, never MRI or patient data.
+RESIZE_PROBE_SHA256 = '1551eeb6aee8bafe3005170d5c06940feb13dd4abbf34637409f90b7e69199c3'
+PREPROCESSING_VERSIONS = {'numpy': '2.0.2', 'opencv': '4.11.0', 'h5py': '3.14.0'}
+
+
+def preprocessing_environment():
+    ipp = getattr(cv2, 'ipp', None)
+    return dict(python=sys.version.split()[0], executable=sys.executable,
+                platform=platform.platform(), machine=platform.machine(),
+                versions=dict(numpy=np.__version__, opencv=cv2.__version__, h5py=h5py.__version__),
+                module_paths=dict(numpy=np.__file__, opencv=cv2.__file__, h5py=h5py.__file__),
+                optimized=cv2.useOptimized(), ipp=bool(ipp and ipp.useIPP()),
+                ipp_not_exact=bool(ipp and ipp.useIPP_NotExact()), cpu=cv2.getCPUFeaturesLine(),
+                opencv_build_sha256=hashlib.sha256(cv2.getBuildInformation().encode()).hexdigest(),
+                environment={k:os.environ[k] for k in ['OPENCV_IPP','OPENCV_CPU_DISABLE','NPY_DISABLE_CPU_FEATURES'] if k in os.environ})
+
+
+def configure_preprocessing():
+    before = preprocessing_environment()
+    if before['versions'] != PREPROCESSING_VERSIONS:
+        print('PREPROCESSING_ENVIRONMENT', json.dumps(before), flush=True)
+        raise RuntimeError('Preprocessing package versions differ from the frozen release. '
+                           'Rerun notebook setup cells 2 and 3 in a fresh runtime, or install requirements.txt '
+                           'in a fresh local Python 3.12 environment. Existing verified cache files remain valid.')
+    cv2.setUseOptimized(True)
+    if hasattr(cv2, 'ipp'):
+        cv2.ipp.setUseIPP(True)
+        cv2.ipp.setUseIPP_NotExact(False)
+    x = np.arange(512*512, dtype=np.uint32).reshape(512,512)
+    fixture = ((x*73+(x//512)*19+(x//13)%251)%256).astype(np.uint8)
+    actual = hashlib.sha256(cv2.resize(fixture,(224,224),interpolation=cv2.INTER_CUBIC).tobytes()).hexdigest()
+    report = preprocessing_environment()
+    report.update(initial_optimized=before['optimized'], initial_ipp=before['ipp'],
+                  resize_probe_sha256=actual, resize_probe_expected_sha256=RESIZE_PROBE_SHA256)
+    print('PREPROCESSING_ENVIRONMENT', json.dumps(report), flush=True)
+    if actual != RESIZE_PROBE_SHA256:
+        raise RuntimeError('OpenCV resize backend differs from the frozen release even with pinned versions. '
+                           'Use the official OpenCV 4.11.0.86 wheel on an x86-64 Colab/Linux/Windows runtime '
+                           'with Intel IPP available. Diagnostics above identify the backend; cache checks remain enabled.')
+    return report
 
 
 def index_of(name):
@@ -52,6 +97,8 @@ def prepare(source, output, splits):
             if (output/name).is_file():
                 with (output/name).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==value,f'Unexpected cache file: {output/name}; choose a new cache directory.'
         if all((output/name).is_file() for name in expected):return verify(output,splits)
+        environment = configure_preprocessing()
+        (output/'preprocessing_environment.json').write_text(json.dumps(environment,indent=2)+'\n')
         images = np.empty((3064,224,224),np.uint8);masks = np.empty_like(images)
         labels = np.empty(3064,np.int8);patients = np.empty(3064,dtype='<U9');metadata = []
         for number in range(1,3065):
@@ -76,8 +123,18 @@ def prepare(source, output, splits):
             with (output/(name+'.npy.pending')).open('wb') as f:np.save(f,value,allow_pickle=False)
         with (output/'metadata.csv.pending').open('w',encoding='utf-8',newline='') as f:
             writer = csv.writer(f,lineterminator='\r\n');writer.writerow(['index','filename','patient_id','label','class_name']);writer.writerows(metadata)
-        for name,value in expected.items():
-            with (output/(name+'.pending')).open('rb') as f:assert hashlib.file_digest(f,'sha256').hexdigest()==value,f'Prepared {name} differs from the original cache. Keep the pinned Colab/Linux preprocessing environment.'
+        actual_hashes = {}
+        for name in expected:
+            with (output/(name+'.pending')).open('rb') as f:actual_hashes[name] = hashlib.file_digest(f,'sha256').hexdigest()
+        mismatches = {name:dict(expected=expected[name],actual=actual_hashes[name])
+                      for name in expected if actual_hashes[name]!=expected[name]}
+        diagnostic = dict(environment=environment,expected_sha256=expected,actual_sha256=actual_hashes,mismatches=mismatches)
+        (output/'preprocessing_diagnostics.json').write_text(json.dumps(diagnostic,indent=2)+'\n')
+        if mismatches:
+            print('PREPROCESSING_HASH_MISMATCH',json.dumps(diagnostic),flush=True)
+            raise RuntimeError('Prepared cache differs from the frozen release: '+', '.join(mismatches)+
+                               '. Diagnostic report: '+str(output/'preprocessing_diagnostics.json')+
+                               '. Keep pending files for diagnosis; no cache files were promoted and training must not proceed.')
         for name in expected:(output/(name+'.pending')).replace(output/name)
         report = verify(output,splits)
         print('EXACT_ORIGINAL_CACHE_HASHES_VERIFIED',json.dumps(report),flush=True)

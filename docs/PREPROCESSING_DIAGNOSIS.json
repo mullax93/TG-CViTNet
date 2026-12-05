@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-05",
+  "scope": "Controlled full-cohort preprocessing reconstruction; no model training",
+  "historical_failed_runtime_cause": "not provable: original runtime diagnostics unavailable",
+  "original_image_sha256": "53127e7f052574858735ff1622f8c173453d0da5d13d8daa2e5238c778991064",
+  "controlled_results": {
+    "4.11.0": {
+      "default": {
+        "sha256": "53127e7f052574858735ff1622f8c173453d0da5d13d8daa2e5238c778991064",
+        "different_pixels": 0,
+        "different_slices": 0
+      },
+      "ipp_off": {
+        "sha256": "54e1ba1b68d3ff005b427b3dc92bfd95a86c5946cea394546ecea1875e18d289",
+        "different_pixels": 2314012,
+        "different_slices": 3064
+      },
+      "optimized_off": {
+        "sha256": "54e1ba1b68d3ff005b427b3dc92bfd95a86c5946cea394546ecea1875e18d289",
+        "different_pixels": 2314012,
+        "different_slices": 3064
+      }
+    },
+    "4.12.0": {
+      "default": {
+        "sha256": "50335c655eab19182beae9a4c2222d322f1c6f17cc9056bb9f7e16e230767192",
+        "different_pixels": 9,
+        "different_slices": 9
+      },
+      "ipp_off": {
+        "sha256": "54e1ba1b68d3ff005b427b3dc92bfd95a86c5946cea394546ecea1875e18d289",
+        "different_pixels": 2314012,
+        "different_slices": 3064
+      },
+      "optimized_off": {
+        "sha256": "54e1ba1b68d3ff005b427b3dc92bfd95a86c5946cea394546ecea1875e18d289",
+        "different_pixels": 2314012,
+        "different_slices": 3064
+      }
+    }
+  },
+  "procedural_resize_probe_sha256": "1551eeb6aee8bafe3005170d5c06940feb13dd4abbf34637409f90b7e69199c3",
+  "historical_execution_log_checked": true,
+  "historical_raw_download_checks_passed": true,
+  "historical_failure_after_preparation_before_promotion": true,
+  "guard_tests_passed": 4,
+  "disabled_backend_restored_to_frozen_resize_probe": true,
+  "Windows_all_five_cache_hashes_verified_after_fix": true,
+  "injected_hash_mismatch_saved_diagnostics_and_promoted_no_new_cache_files": true
+}

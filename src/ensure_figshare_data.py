@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import shutil
 from download_figshare import download,FILES
-from prepare_figshare_cache import prepare
+from prepare_figshare_cache import prepare,configure_preprocessing
 from verify_data import verify
 
 
@@ -32,6 +32,7 @@ def ensure(drive_cache,local_cache,raw_drive,raw_local,splits):
         print('VERIFIED_DRIVE_CACHE_REUSED',drive_cache,flush=True)
         for name,value in hashes.items():copy_checked(drive_cache/name,local_cache/name,value)
     else:
+        configure_preprocessing()  # Detect incompatible preprocessing before a large download.
         print('PREPARING_PUBLIC_FIGSHARE_DATA_NO_API_KEY_REQUIRED',flush=True)
         download(raw_drive)
         raw_local.mkdir(parents=True,exist_ok=True)
