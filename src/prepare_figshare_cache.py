@@ -16,6 +16,9 @@ import platform
 import sys
 from pathlib import Path
 import zipfile
+# Pin the IPP dispatch path before importing/initializing OpenCV. AVX-512
+# changes five border pixels on the verified Colab T4 host with this same wheel.
+os.environ['OPENCV_IPP'] = 'avx2'
 import cv2
 import h5py
 import numpy as np
@@ -36,6 +39,7 @@ def preprocessing_environment():
                 versions=dict(numpy=np.__version__, opencv=cv2.__version__, h5py=h5py.__version__),
                 module_paths=dict(numpy=np.__file__, opencv=cv2.__file__, h5py=h5py.__file__),
                 optimized=cv2.useOptimized(), ipp=bool(ipp and ipp.useIPP()),
+                ipp_version=ipp.getIppVersion() if ipp else None, required_ipp_dispatch='avx2',
                 ipp_not_exact=bool(ipp and ipp.useIPP_NotExact()), cpu=cv2.getCPUFeaturesLine(),
                 opencv_build_sha256=hashlib.sha256(cv2.getBuildInformation().encode()).hexdigest(),
                 environment={k:os.environ[k] for k in ['OPENCV_IPP','OPENCV_CPU_DISABLE','NPY_DISABLE_CPU_FEATURES'] if k in os.environ})
@@ -48,6 +52,11 @@ def configure_preprocessing():
         raise RuntimeError('Preprocessing package versions differ from the frozen release. '
                            'Rerun notebook setup cells 2 and 3 in a fresh runtime, or install requirements.txt '
                            'in a fresh local Python 3.12 environment. Existing verified cache files remain valid.')
+    if 'AVX2' not in (before['ipp_version'] or '').upper():
+        print('PREPROCESSING_ENVIRONMENT', json.dumps(before), flush=True)
+        raise RuntimeError('Frozen preprocessing requires the IPP AVX2 dispatch path. '
+                           'OpenCV was initialized earlier with a different CPU path, or AVX2 is unavailable. '
+                           'Run preparation in a fresh process with OPENCV_IPP=avx2 set before importing cv2.')
     cv2.setUseOptimized(True)
     if hasattr(cv2, 'ipp'):
         cv2.ipp.setUseIPP(True)

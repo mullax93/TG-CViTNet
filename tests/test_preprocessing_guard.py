@@ -22,6 +22,10 @@ class PreprocessingGuardTests(unittest.TestCase):
         self.assertTrue(report['ipp'])
         self.assertEqual(report['resize_probe_sha256'],prep.RESIZE_PROBE_SHA256)
 
+    def test_already_initialized_avx512_is_rejected(self):
+        with patch.object(prep.cv2.ipp,'getIppVersion',return_value='ippIP AVX-512F/CD/BW/DQ/VL (k0)'),contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(RuntimeError,'IPP AVX2 dispatch path'):prep.configure_preprocessing()
+
     def test_wrong_version_rejected(self):
         with patch.object(prep.cv2,'__version__','4.12.0'),contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaisesRegex(RuntimeError,'package versions differ'):prep.configure_preprocessing()

@@ -43,9 +43,20 @@
   "historical_execution_log_checked": true,
   "historical_raw_download_checks_passed": true,
   "historical_failure_after_preparation_before_promotion": true,
-  "guard_tests_passed": 4,
+  "guard_tests_passed": 5,
   "disabled_backend_restored_to_frozen_resize_probe": true,
   "Windows_all_five_cache_hashes_verified_after_fix": true,
   "injected_hash_mismatch_saved_diagnostics_and_promoted_no_new_cache_files": true,
-  "Linux_all_five_cache_hashes_verified_after_fix": true
+  "Linux_all_five_cache_hashes_verified_after_fix": true,
+  "full_experiments_colab_t4_failure_reproduced": true,
+  "full_mode_tensorflow_gpu_check_passed": true,
+  "avx512_actual_image_sha256": "7f8e64d6461dbb1efa530ee8c23f77c566ba53056eb4f8fc79b876384f0d4f51",
+  "avx512_different_pixels": 5,
+  "avx512_different_slices": 5,
+  "avx512_pixel_deltas_all_one": true,
+  "changing_only_ipp_dispatch_to_avx2_matches_all_five_cache_hashes": true,
+  "normal_cell5_reconstruction_passed_after_dispatch_fix": true,
+  "full_gpu_training_executed": false,
+  "preprocessing_ipp_dispatch": "avx2",
+  "generic_resize_probe_alone_does_not_detect_avx512": true
 }

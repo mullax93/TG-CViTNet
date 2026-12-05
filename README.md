@@ -80,3 +80,5 @@ Colab setup automatically creates an isolated Python 3.12 environment when the n
 Colab setup uses the non-interactive `Agg` backend in training/report subprocesses, avoiding inheritance of the notebook kernel's inline backend. On an NVIDIA runtime, it installs TensorFlow 2.20.0 CUDA dependencies into the isolated Python 3.12 environment. Full training stops before data download when no NVIDIA runtime is connected; TensorFlow import errors are printed in full.
 
 Exact data preparation also checks the loaded package versions and cubic-resize backend before downloading. It restores the verified OpenCV IPP settings and saves detailed diagnostics on a cache mismatch. See [preprocessing diagnosis and recovery](docs/PREPROCESSING_TROUBLESHOOTING.md).
+
+Preprocessing explicitly pins the IPP CPU path to **AVX2 before importing OpenCV**. A fresh Full experiments run on a T4 host reproduced a five-pixel AVX-512 rounding difference with the same package versions; AVX2 restored every original cache hash. The active IPP path is now verified in addition to the procedural resize probe.
